@@ -11,7 +11,9 @@ Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
 | 09:15 | Started the build: single `index.html` (HTML/CSS/JS, no dependencies) so it deploys instantly on GitHub Pages | Keeping it simple lowers the risk for "it works" |
 | 09:20 | First working version: 5-step flow, verdict logic, simulator, audit log. Tested in a browser with no console errors | |
 | 09:21 | Fixed a style clash in the KPI cards and labelled assumed projections correctly | |
-| __:__ | Created public GitHub repo, uploaded files, turned on GitHub Pages | |
+| 09:27 | Created public GitHub repo `agrinkas/marketwise` and connected it to Claude | |
+| 09:28 | First commit pushed: "First working version" | |
+| 09:29 | Turned on GitHub Pages (main / root). Live link: https://agrinkas.github.io/marketwise/ | |
 | __:__ | Tested the live link on laptop and phone | |
 | __:__ | *(add each change you make here, with the time)* | |
 | __:__ | Final check: live link works, README link updated, commit **"Final version"** | Before 12:40 |

@@ -2,7 +2,7 @@
 
 **Topic 10 Hackathon · Challenge M3 "Where should the money go?"**
 
-**Live app:** https://YOUR-USERNAME.github.io/marketwise/ *(replace after deploying)*
+**Live app:** https://agrinkas.github.io/marketwise/
 
 ## The problem
 The marketing budget doesn't grow, but the number of channels does. Managers keep paying for what they used last year, with no evidence that it still works.
