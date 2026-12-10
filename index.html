@@ -429,6 +429,27 @@ table.pt th{border-bottom:1px solid var(--ink)}
 .homebtn .sub{display:block}
 .homebtn .logo{width:44px;height:44px}
 @media (max-width:640px){.homebtn h1{font-size:21px}.homebtn .logo{width:38px;height:38px}}
+/* minimal title page */
+.screen.welcome{max-width:none}
+.screen.welcome.on{display:flex;flex-direction:column;min-height:100%;text-align:center}
+main.home{padding:0;background:radial-gradient(120% 60% at 50% 0%,var(--sky-tint) 0%,#fff 70%)}
+.w-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px 10px}
+.w-wrap>*{opacity:0;animation:rise .7s ease forwards}
+.w-wrap>*:nth-child(2){animation-delay:.08s}.w-wrap>*:nth-child(3){animation-delay:.16s}
+.w-wrap>*:nth-child(4){animation-delay:.24s}.w-wrap>*:nth-child(5){animation-delay:.32s}.w-wrap>*:nth-child(6){animation-delay:.38s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.w-logo{width:104px;height:104px;border:3px solid #000;border-radius:24px;margin-bottom:26px}
+.w-name{font-size:48px;font-weight:700;letter-spacing:-.035em;color:var(--brand);margin:0;line-height:1}
+.w-tag{font-size:18px;color:var(--muted);margin:14px 0 26px;line-height:1.45}
+.w-vs{display:flex;gap:22px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:40px}
+.w-vs span{display:flex;align-items:center;gap:7px}
+.w-vs i{width:7px;height:7px;border-radius:50%;display:block}
+.w-vs i.STOP{background:var(--stop)}.w-vs i.KEEP{background:var(--keep)}.w-vs i.TEST{background:var(--test)}
+.w-cta{min-width:240px;padding:15px 28px;font-size:16px;letter-spacing:.01em}
+.w-link{margin-top:14px;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule-strong)}
+.w-link:hover{color:var(--brand);text-decoration-color:var(--brand)}
+.w-foot{padding:18px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a39b94}
+@media (max-width:640px){.w-name{font-size:42px}.w-logo{width:92px;height:92px;border-radius:21px}.w-cta{width:100%;max-width:320px}}
 </style>
 </head>
 <body>
@@ -443,22 +464,16 @@ table.pt th{border-bottom:1px solid var(--ink)}
 
 <main>
   <!-- 0 WELCOME -->
-  <section class="screen" data-s="0">
-    <div class="hero">
-      <img class="logo big" src="logo.png" alt="MarketWise logo">
-      <h2>Where should your marketing money go?</h2>
-      <p>Stop paying for channels out of habit. MarketWise tells you which ones to <b style="color:var(--stop)">stop</b>, <b style="color:var(--keep)">keep</b> and <b style="color:var(--test)">test</b>, based on evidence.</p>
+  <section class="screen welcome" data-s="0">
+    <div class="w-wrap">
+      <img class="w-logo" src="logo.png" alt="MarketWise logo">
+      <h2 class="w-name">MarketWise</h2>
+      <p class="w-tag">Put your marketing money<br>where the evidence is.</p>
+      <div class="w-vs"><span><i class="STOP"></i>Stop</span><span><i class="KEEP"></i>Keep</span><span><i class="TEST"></i>Test</span></div>
+      <button class="btn primary w-cta" id="btnStartDemo">Start →</button>
+      <button class="w-link" id="btnStartBlank">or use my own numbers</button>
     </div>
-    <div class="how">
-      <div class="card"><div class="n">1</div><b>Set your targets</b><span>Decide what "good" means before looking</span></div>
-      <div class="card"><div class="n">2</div><b>Add your numbers</b><span>3 months of spend and sales per channel</span></div>
-      <div class="card"><div class="n">3</div><b>Get clear answers</b><span>Stop · Keep · Test, plus a new budget split</span></div>
-    </div>
-    <div class="cta">
-      <button class="btn primary" id="btnStartDemo">☕ Try it with a demo café</button>
-      <button class="btn plain" id="btnStartBlank">Use my own numbers</button>
-      <p style="text-align:center;color:var(--muted);font-size:13px;margin:6px 0 0">Takes about 3 minutes · nothing to install</p>
-    </div>
+    <div class="w-foot">Topic 10 Hackathon · M3 · TEAM PI</div>
   </section>
 
   <!-- 1 TARGETS -->
@@ -710,6 +725,8 @@ function go(n){ S.step=n; renderNav(); renderScreen(n); save(); window.scrollTo(
 function renderNav(){
   const st=S.step;
   $("#progress").style.display = st===0 ? "none" : "flex";
+  $(".appbar").style.display = st===0 ? "none" : "";
+  $("main").classList.toggle("home", st===0);
   $("#progress").innerHTML = STEPS.map(([n,l])=>`<button data-go="${n}" class="${n<st?"done":n===st?"cur":""}"><div class="bar"><i></i></div><span class="lbl">${(n>=4&&n<=5&&!S.locked)?"🔒 ":""}${l}</span></button>`).join("");
   $$(".screen").forEach(x=>x.classList.toggle("on", +x.dataset.s===st));
   const bs=$("#barSub"); bs.textContent = st===0 ? "" : `Step ${st} of 6 · ${STEPS[st-1][1]}`; bs.style.display = st===0 ? "none" : "block";
