@@ -604,6 +604,8 @@ table.pt td{border-bottom:1px solid var(--hair)}
 @media print{.adv,.rk{break-inside:avoid}.atag{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (max-width:640px){.ptab{padding:6px 10px;font-size:12.5px;flex:none}.ptabs{gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}.signoff,.plan .fnote{display:none}}
 @media print{.signoff{display:grid!important}.plan .fnote{display:block!important}}
+.icb{display:inline-flex;align-items:center;gap:6px;color:var(--brand)!important;font-size:13px;padding:7px 11px!important}
+.icb svg{flex:none}
 </style>
 </head>
 <body>
@@ -705,7 +707,7 @@ table.pt td{border-bottom:1px solid var(--hair)}
 
   <!-- 6 RECORD -->
   <section class="screen" data-s="6">
-    <div class="btnrow" style="margin-bottom:10px;align-items:center"><div class="plantitle" style="flex:1;font-weight:800;font-size:18px">📄 Next month's plan</div><button class="btn plain sm" id="btnAudit" title="Decision record">📋<span class="hm"> Record</span></button><button class="btn plain sm" id="btnRecord" title="Download record (.txt)">⬇<span class="hm"> .txt</span></button></div>
+    <div class="btnrow" style="margin-bottom:10px;align-items:center"><div class="plantitle" style="flex:1;font-weight:800;font-size:18px">Next month's plan</div><button class="btn plain sm icb" id="btnAudit" title="Decision record" aria-label="Decision record"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6M9 18h3"/></svg><span>Record</span></button><button class="btn plain sm icb" id="btnRecord" title="Download record (.txt)" aria-label="Download record"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span>.txt</span></button></div>
     <div id="plan"></div>
     <details class="theory" style="margin-bottom:14px"><summary>📘 Theory: planning → control</summary>
       <p>A plan turns the decision into action: clear goals (the pass mark), who does what and when, and fixed checkpoints where actual results are compared with the targets. The review date closes the loop so next month's budget is again decided on evidence.</p></details>
