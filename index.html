@@ -707,7 +707,7 @@ table.pt td{border-bottom:1px solid var(--hair)}
 
   <!-- 6 RECORD -->
   <section class="screen" data-s="6">
-    <div class="btnrow" style="margin-bottom:10px;align-items:center"><div class="plantitle" style="flex:1;font-weight:800;font-size:18px">Next month's plan</div><button class="btn plain sm icb" id="btnAudit" title="Decision record" aria-label="Decision record"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6M9 18h3"/></svg><span>Record</span></button><button class="btn plain sm icb" id="btnRecord" title="Download record (.txt)" aria-label="Download record"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span>.txt</span></button></div>
+    <div class="btnrow" style="margin-bottom:10px;align-items:center"><div class="plantitle" style="flex:1;font-weight:800;font-size:18px">Next month's plan</div><button class="btn plain sm icb" id="btnAudit" title="Decision record" aria-label="Decision record"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6M9 18h3"/></svg><span>Record</span></button></div>
     <div id="plan"></div>
     <details class="theory" style="margin-bottom:14px"><summary>📘 Theory: planning → control</summary>
       <p>A plan turns the decision into action: clear goals (the pass mark), who does what and when, and fixed checkpoints where actual results are compared with the targets. The review date closes the loop so next month's budget is again decided on evidence.</p></details>
@@ -1321,7 +1321,6 @@ document.addEventListener("click", e=>{
   const seg=t.closest("[data-seg]"); if(seg){ const [i,k,v]=seg.dataset.seg.split("|"); S.channels[+i].q[k]=v; seg.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===seg)); $("#flags-"+i).innerHTML=flagsHTML(+i); save(); return; }
   const tg=t.closest("[data-toggle]"); if(tg){ const i=+tg.dataset.toggle; S.open[i]=!S.open[i]; tg.parentElement.classList.toggle("open",!!S.open[i]); save(); return; }
   if(t.closest("#btnSuggest")){ const A=analyseAll(); S.sim=suggestedSplit(A); addLog("Applied recommended split: "+A.map((a,i)=>`${a.name} ${eur(S.sim[i])}`).join(", ")+".","ok"); renderSim(); save(); toast("✨ Recommended split applied"); return; }
-  if(t.closest("#btnRecord")){ download(); toast("⬇ Decision record downloaded"); return; }
   if(t.closest("#btnCurrent")){ S.sim=currentSplit(); renderSim(); save(); return; }
 });
 document.addEventListener("input", e=>{
