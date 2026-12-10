@@ -19,7 +19,7 @@ MarketWise is a phone-first web app that walks a marketing team through six shor
 | Step | What the user does | Course theory built into the app |
 |---|---|---|
 | **1. Targets** | Sets the monthly budget, the pass mark (minimum return on spend, maximum cost per sale), the evidence rule and weighted criteria, then **locks** them. Results stay hidden until locked; unlocking later is logged in red. | **A pass mark set in advance** · **decision criteria** · confirmation bias |
-| **2. Numbers** | Enters 3 months of spend, sales and revenue per channel. Each channel is tagged automatically. | **Decisions under risk vs uncertainty**: enough data = measurable risk; too little = uncertainty → TEST |
+| **2. Numbers** | Picks any 3 months (month pickers) and enters spend, sales and revenue per channel. Each channel is tagged automatically. | **Decisions under risk vs uncertainty**: enough data = measurable risk; too little = uncertainty → TEST |
 | **3. Gut check** | Answers 3 questions per channel *before* seeing the verdict: "Would we start it today?", "Why do we pay for it?", "What's our instinct?" | **Sunk cost** · **escalation of commitment** · confirmation bias |
 | **4. Results** | Gets **STOP / KEEP / TEST** for every channel, with reasons, a weighted score, bias warnings and a capped test plan with a decision date. | **Planning → control** (standard vs actual) |
 | **5. Budget** | Moves the fixed budget between channels (or taps *Recommended split*) and sees projected sales, revenue and return. Assumptions are stated. | **Opportunity cost** · stated assumptions |

@@ -621,6 +621,13 @@ table.pt td{border-bottom:1px solid var(--hair)}
 .hbtns .btn{width:auto!important;margin:0!important}
 .hdel.danger{background:var(--stop)!important;color:#fff!important;border-color:var(--stop)!important}
 @media (max-width:640px){.icb span{display:none}.icb{padding:8px 10px!important}}
+.mpick{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:-2px 0 10px;font-weight:600;font-size:14px}
+.mpk-note{font-weight:400;font-size:12.5px;color:var(--muted)}
+.msel{width:100%;min-width:0;font-weight:700;font-size:13px;color:var(--ink);background:#f2f8ff;border:1px solid #d6e8fd;border-radius:8px;padding:9px 4px;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;cursor:pointer}
+.msel:focus{outline:none;border-color:var(--brand);background:#fff}
+.month{grid-template-columns:86px 1fr 1fr 1fr!important}
+@media (max-width:640px){.month{grid-template-columns:66px 1fr 1fr 1fr!important}.msel{font-size:11.5px;padding:9px 2px}.mpk-note{display:none}}
+.msel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23792425' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center;padding-right:16px!important}
 </style>
 </head>
 <body>
@@ -669,7 +676,7 @@ table.pt td{border-bottom:1px solid var(--hair)}
       <details class="adv">
         <summary>⚙️ Advanced settings</summary>
         <div class="grid2">
-          <div class="field"><label><span data-info="minMonths">Months of data needed</span></label><div class="inwrap"><input type="number" min="1" max="3" data-k="minMonths"></div></div>
+          <div class="field"><label><span data-info="minMonths">Min. months of data</span></label><div class="inwrap"><input type="number" min="1" max="3" data-k="minMonths"></div></div>
           <div class="field"><label><span data-info="minConv">Sales needed</span></label><div class="inwrap"><input type="number" min="0" step="5" data-k="minConv"></div></div>
           <div class="field"><label><span data-info="testCap">Test budget cap</span></label><div class="inwrap"><input type="number" min="0" max="50" data-k="testCap"><span class="suf">% of budget</span></div></div>
           <div class="field"><label><span data-info="testWeeks">Test length</span></label><div class="inwrap"><input type="number" min="1" max="26" data-k="testWeeks"><span class="suf">weeks</span></div></div>
@@ -741,7 +748,13 @@ table.pt td{border-bottom:1px solid var(--hair)}
 <div class="sheet-bg" id="sheet"><div class="sheet" id="sheetIn"></div></div>
 
 <script>
-const MONTHS = ["Sep","Oct","Nov"];
+const MONTHS = null;
+function ym(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
+function ymDate(k){ const [y,m]=k.split("-").map(Number); return new Date(y,m-1,1); }
+function ymLabel(k,long){ return ymDate(k).toLocaleDateString("en-GB",{month:long?"long":"short",year:"numeric"}); }
+function defaultMonths(){ const n=new Date(); return [3,2,1].map(k=>ym(new Date(n.getFullYear(),n.getMonth()-k,1))); }
+function getMonths(){ const m=S.months; return (Array.isArray(m)&&m.length===3&&m.every(x=>/^\d{4}-\d{2}$/.test(x)))?m:(S.months=defaultMonths()); }
+function monthOptions(sel){ const n=new Date(), out=[]; for(let k=-2;k<=36;k++){ const key=ym(new Date(n.getFullYear(),n.getMonth()-k,1)); out.push(`<option value="${key}" ${key===sel?"selected":""}>${ymLabel(key)}</option>`); } if(!out.some(o=>o.includes(`"${sel}"`))) out.unshift(`<option value="${sel}" selected>${ymLabel(sel)}</option>`); return out.join(""); }
 const REASONS = {results:"Good results",lastyear:"We did it last year",invested:"Already invested a lot",relationship:"Agency / rep relationship",unsure:"Not sure"};
 const INSTINCTS = {keep:"Keep",increase:"Spend more",test:"Test",stop:"Stop"};
 const TODAY = {yes:"Yes",no:"No",unsure:"Not sure"};
@@ -912,12 +925,13 @@ function renderNav(){
   else nx.textContent = NEXT_LABEL[st]||"Continue →";
 }
 const INFO = {
+  months:["Months analysed","Choose which 3 months you are entering, any months you like, for example the last quarter or the same months last year. Every channel uses the same 3 months."],
   company:["Company","Your company name. It appears on the plan and the decision record."],
   budget:["Monthly budget","All the money you spend on marketing in a month. It is fixed: MarketWise only moves money between channels, it never adds more."],
   passmark:["Pass mark","The minimum a channel must achieve to be kept. You set it before seeing any results, so nobody can move the goalposts later to save a favourite channel."],
   minROI:["Return on spend","(Revenue − spend) ÷ spend. 100% means every €1 you spend brings back €2 in revenue. Below your minimum, the channel fails the pass mark."],
   maxCPA:["Cost per sale","Spend ÷ number of sales: what it costs to win one customer. Above your maximum, the channel fails the pass mark."],
-  minMonths:["Months of data needed","How much history a channel needs before it can be judged. With less, it counts as uncertainty and gets a small TEST instead of a verdict."],
+  minMonths:["Minimum months of data","Not which months: how many of the 3 analysed months must have data before a channel can be judged (you pick the months themselves on the Numbers step). With less, it counts as uncertainty and gets a small TEST instead of a verdict."],
   minConv:["Sales needed","The minimum number of sales before results can be trusted. A handful of sales can be luck, not evidence."],
   testCap:["Test budget cap","The most one TEST channel may get, as a % of the budget. It keeps the possible loss small while you collect evidence."],
   testWeeks:["Test length","How long a test runs. At the end there is a fixed decision date: KEEP or STOP, judged on the same pass mark."],
@@ -1022,8 +1036,9 @@ function renderData(){
       <input class="namein" value="${esc(c.name)}" data-ci="${i}" data-cf="name" aria-label="Channel name">
       <button class="btn sm plain" data-del="${i}" title="Remove channel">🗑</button>
     </div>
+    <div class="mpick"><span data-info="months">Months analysed</span><span class="mpk-note">Pick any 3 months. They apply to every channel.</span></div>
     <div class="month head"><span></span><span><span data-info="spent">Spent</span></span><span><span data-info="sales">Sales</span></span><span><span data-info="revenue">Revenue</span></span></div>
-    ${c.m.map((row,mi)=>`<div class="month"><span class="m">${(S.months||MONTHS)[mi]}</span>
+    ${c.m.map((row,mi)=>`<div class="month"><select class="msel" data-msel="${mi}" aria-label="Month ${mi+1}">${monthOptions(getMonths()[mi])}</select>
       <div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" value="${row[0]}" data-ci="${i}" data-mi="${mi}" data-vi="0"></div>
       <div class="inwrap"><input type="number" inputmode="numeric" min="0" value="${row[1]}" data-ci="${i}" data-mi="${mi}" data-vi="1"></div>
       <div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" value="${row[2]}" data-ci="${i}" data-mi="${mi}" data-vi="2"></div></div>`).join("")}
@@ -1224,7 +1239,7 @@ function renderPlan(){
       "Enter the new month's numbers in MarketWise and make next month's plan."]]
   ];
   $("#plan").innerHTML = `<div class="plan">
-    <div class="plan-head"><div><h2>Marketing plan · ${monthName}</h2><div class="co">${esc(S.company)}</div></div>
+    <div class="plan-head"><div><h2>Marketing plan · ${monthName}</h2><div class="co">${esc(S.company)} · based on ${getMonths().map(k=>ymLabel(k)).join(", ")}</div></div>
       <div style="text-align:right;font-size:13px;color:var(--muted)">Made with MarketWise<br>${dd(now)} ${now.getFullYear()}</div></div>
     <div class="ptabs">${[["f","Do first",""],["o","Overview",""],["w","Weeks",""],["x","Watch",""],["r","Review",""]].map(([k,l,c])=>`<button class="ptab ${c} ${S.ptab===k?"on":""}" data-pt="${k}">${l}</button>`).join("")}</div>
     <div class="ppane ${S.ptab==="f"?"on":""}" data-pp="f">
@@ -1278,6 +1293,7 @@ function renderRecord(){
       <dt>Company</dt><dd>${esc(S.company)}</dd>
       <dt>Budget</dt><dd>${eur(S.budget)} / month</dd>
       <dt>Pass mark</dt><dd>Return ≥ ${S.minROI}% · cost/sale ≤ €${S.maxCPA}</dd>
+      <dt>Months</dt><dd>${getMonths().map(k=>ymLabel(k)).join(", ")}</dd>
       <dt>Evidence</dt><dd>${S.minMonths} months & ${S.minConv} sales</dd>
       <dt>Status</dt><dd>${S.locked?"🔒 Locked "+esc(S.lockedAt):"🔓 Not locked"}</dd></dl></div>
     ${S.locked?`<div class="card"><h3>Decisions</h3>${A.map((a,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><b style="flex:1">${esc(a.name)}</b><span class="badge sm ${a.verdict}">${a.verdict}</span><span style="width:90px;text-align:right;font-weight:700">${S.sim?eur(S.sim[i]||0):""}</span></div>`).join("")}</div>`:""}
@@ -1326,8 +1342,8 @@ function nextPeriod(id){
   const old=e.state; S=clone(DEMO); S.log=[];
   ["company","budget","minROI","maxCPA","minMonths","minConv","testCap","testWeeks"].forEach(k=>S[k]=old[k]); S.weights=clone(old.weights);
   // shift the 3 months: keep the last 2, open a new empty month
-  const ml=old.months||MONTHS, nx=new Date(2000,["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(ml[2])+1,1).toLocaleDateString("en-GB",{month:"short"}).slice(0,3);
-  S.months=[ml[1],ml[2],nx];
+  const ml=(Array.isArray(old.months)&&old.months.every(x=>/^\d{4}-\d{2}$/.test(x)))?old.months:defaultMonths(); const last=ymDate(ml[2]);
+  S.months=[ml[1],ml[2],ym(new Date(last.getFullYear(),last.getMonth()+1,1))];
   S.channels=old.channels.filter((c,i)=>!(e.decisions[i]&&e.decisions[i].v==="STOP"&&!e.decisions[i].b)).map(c=>({name:c.name,m:[c.m[1],c.m[2],[0,0,0]],q:{today:"unsure",reason:"unsure",instinct:"keep"}}));
   addLog(`New period started from ${e.period}: same targets, stopped channels removed, oldest month dropped.`);
   closeSheet(); go(1); toast("Same targets as "+e.period+". Lock them, then add the new month");
@@ -1404,6 +1420,10 @@ document.addEventListener("input", e=>{
     S.sim=null; updatePills(); save(); return;
   }
   if(t.dataset.si!==undefined){ S.sim[+t.dataset.si]=+t.value; updateSimOutputs(); save(); return; }
+});
+document.addEventListener("change", e=>{
+  const t=e.target;
+  if(t.dataset.msel!==undefined){ const ms=getMonths().slice(); ms[+t.dataset.msel]=t.value; S.months=ms; addLog(`Month ${+t.dataset.msel+1} set to ${ymLabel(t.value)}.`); save(); toast(`Month ${+t.dataset.msel+1}: ${ymLabel(t.value,true)}`); }
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeSheet(); hideInfo(); } });
 main_scroll_hide();
