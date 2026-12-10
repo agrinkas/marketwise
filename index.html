@@ -2,284 +2,339 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MarketWise – Evidence-Based Marketing Budget Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2b59c3">
+<title>MarketWise – Where should the marketing money go?</title>
 <style>
 :root{
-  --bg:#f4f5f7;--card:#ffffff;--ink:#132036;--muted:#5d6678;--line:#e2e5eb;
-  --accent:#2b59c3;--accent-soft:#eaf0fc;
-  --stop:#c93c3c;--stop-soft:#fbeaea;
-  --keep:#1d8a4e;--keep-soft:#e6f5ec;
-  --test:#c27c00;--test-soft:#fdf3e1;
+  --bg:#f2f4f8;--card:#fff;--ink:#121a2c;--muted:#657085;--line:#e4e7ee;
+  --accent:#2b59c3;--accent-2:#4f7fe8;--accent-soft:#ebf1fd;
+  --stop:#d43f3f;--stop-soft:#fdeceb;--keep:#1c8c4f;--keep-soft:#e5f5ec;--test:#c97f00;--test-soft:#fdf3e0;
+  --r:18px;--shadow:0 1px 2px rgba(18,26,44,.05),0 6px 20px rgba(18,26,44,.06);
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:15px}
-header{background:var(--ink);color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#4f7fe8,#2b59c3);display:grid;place-items:center;font-weight:800;font-size:18px}
-.brand h1{margin:0;font-size:20px;letter-spacing:.2px}
-.brand p{margin:0;font-size:12.5px;opacity:.75}
-.hdr-actions{display:flex;gap:8px;flex-wrap:wrap}
-.hdr-actions button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
-main{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-.kpi .kv{font-size:22px;font-weight:700;margin-top:2px}
-.kpi .s{font-size:12px;color:var(--muted)}
-.stepper{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.stepper button{flex:1;min-width:140px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);font-weight:600;cursor:pointer}
-.stepper button small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
-.stepper button.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
-.stepper button .lockico{float:right}
-section.step{display:none}
-section.step.active{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
-.card h2{margin:0 0 4px;font-size:19px}
-.card h3{margin:0 0 8px;font-size:16px}
-.lead{color:var(--muted);margin:0 0 14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-label.f{display:block;font-size:13px;font-weight:600;margin-bottom:10px}
-label.f span.h{display:block;font-weight:400;color:var(--muted);font-size:12px}
-input[type=number],input[type=text],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
-input:disabled,select:disabled{background:#f1f2f5;color:#7b8293}
-input[type=range]{width:100%}
-button{font:inherit;border-radius:8px;padding:8px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-button.danger{background:var(--stop);border-color:var(--stop);color:#fff}
-button.ghost{background:transparent}
-button:disabled{opacity:.5;cursor:not-allowed}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.spacer{flex:1}
-.theory{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;font-size:13.5px;margin-top:14px}
-.theory b.t{display:block;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
-.lockbox{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14px}
-.lockbox.locked{background:var(--keep-soft);border:1px solid #b8e0c8}
-.lockbox.open{background:var(--test-soft);border:1px solid #f0d49c}
-.warnbox{background:var(--stop-soft);border:1px solid #f0c0c0;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:14px}
-.gate{background:var(--test-soft);border:1px dashed #e0b45c;border-radius:12px;padding:22px;text-align:center;color:#6b4a00}
-.weights .wrow{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;margin-bottom:8px;font-size:14px}
-.weights .wrow b{text-align:right}
-.channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
-.ch{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfcfd}
-.ch-head{display:flex;gap:8px;margin-bottom:8px}
-.ch-head input{font-weight:700}
-.ch-head button{padding:4px 10px}
-table.mini{width:100%;border-collapse:collapse;font-size:13px}
-table.mini th{font-weight:600;color:var(--muted);text-align:left;padding:2px 4px;font-size:12px}
-table.mini td{padding:2px 3px}
-table.mini td:first-child{color:var(--muted);font-size:12.5px;width:40px}
-table.mini input{padding:5px 6px;font-size:13px}
-.met{margin-top:10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;background:#eef0f4;color:var(--ink)}
-.pill.ok{background:var(--keep-soft);color:var(--keep)}
-.pill.bad{background:var(--stop-soft);color:var(--stop)}
-.pill.unc{background:var(--test-soft);color:var(--test)}
-.pill.risk{background:var(--accent-soft);color:var(--accent)}
-.dots{display:inline-flex;gap:3px}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#ccd}
-.dot.ok{background:var(--keep)}.dot.bad{background:var(--stop)}
-.bias{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fcfcfd}
-.bias .q{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.flag{margin-top:8px;border-radius:8px;padding:8px 10px;font-size:13.5px}
-.flag.red{background:var(--stop-soft);color:#7d1f1f;border:1px solid #f0c0c0}
-.flag.amber{background:var(--test-soft);color:#6b4a00;border:1px solid #f0d49c}
-.flag.green{background:var(--keep-soft);color:#15603a;border:1px solid #b8e0c8}
-.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-.sbox{border-radius:12px;padding:12px 14px;border:1px solid var(--line);background:#fff}
-.sbox .n{font-size:26px;font-weight:800}
-.sbox.STOP{background:var(--stop-soft);border-color:#f0c0c0;color:var(--stop)}
-.sbox.KEEP{background:var(--keep-soft);border-color:#b8e0c8;color:var(--keep)}
-.sbox.TEST{background:var(--test-soft);border-color:#f0d49c;color:var(--test)}
-.verdicts{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
-.v{border-radius:14px;border:1px solid var(--line);background:#fff;padding:14px 16px;border-top:6px solid #ccc}
-.v.STOP{border-top-color:var(--stop)}.v.KEEP{border-top-color:var(--keep)}.v.TEST{border-top-color:var(--test)}
-.v-top{display:flex;justify-content:space-between;align-items:center}
-.v-top h3{margin:0}
-.badge{font-weight:800;letter-spacing:1px;border-radius:8px;padding:4px 12px;color:#fff;font-size:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font:inherit;color:inherit}
+
+/* app bar */
+.appbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.appbar-in{max-width:880px;margin:0 auto;padding:12px 18px 10px;display:flex;align-items:center;gap:12px}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.appbar h1{margin:0;font-size:17px;line-height:1.1}
+.appbar .sub{font-size:12.5px;color:var(--muted)}
+.appbar .sp{flex:1}
+.iconbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:18px}
+.iconbtn:hover{background:var(--bg)}
+.progress{max-width:880px;margin:0 auto;padding:0 18px 10px;display:flex;gap:6px}
+.progress button{flex:1;text-align:left;padding:0}
+.progress .bar{height:5px;border-radius:9px;background:var(--line);overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:9px;transition:width .3s}
+.progress .done .bar i,.progress .cur .bar i{width:100%}
+.progress .lbl{font-size:11.5px;color:var(--muted);margin-top:4px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress .cur .lbl{color:var(--accent);font-weight:700}
+
+main{max-width:880px;margin:0 auto;padding:18px 18px 120px}
+.screen{display:none;animation:fade .25s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.title{font-size:26px;font-weight:800;margin:6px 0 4px;letter-spacing:-.3px}
+.intro{color:var(--muted);margin:0 0 18px;font-size:15.5px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card .hint{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+
+/* welcome */
+.hero{text-align:center;padding:26px 8px 8px}
+.hero .big{width:76px;height:76px;border-radius:22px;margin:0 auto 14px;font-size:36px}
+.hero h2{font-size:30px;margin:0 0 8px;letter-spacing:-.5px}
+.hero p{color:var(--muted);max-width:520px;margin:0 auto 22px;font-size:16.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 22px}
+.how .card{text-align:center;margin:0}
+.how .n{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;display:grid;place-items:center;margin:0 auto 8px}
+.how b{display:block}
+.how span{color:var(--muted);font-size:13.5px}
+.cta{display:flex;flex-direction:column;gap:10px;max-width:380px;margin:0 auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:14px 20px;font-weight:700;font-size:16px;transition:transform .08s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:#244db0}
+.btn.soft{background:var(--accent-soft);color:var(--accent)}
+.btn.plain{background:#fff;border:1px solid var(--line)}
+.btn.danger{background:var(--stop);color:#fff}
+.btn.sm{padding:9px 14px;font-size:14px;border-radius:11px}
+.btn.block{width:100%}
+
+/* bottom bar */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.bottombar-in{max-width:880px;margin:0 auto;display:flex;gap:10px}
+.bottombar .btn.primary{flex:1}
+.bottombar.hide{display:none}
+
+/* fields */
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+.field small{display:block;color:var(--muted);font-size:12.5px;margin-top:5px}
+.inwrap{min-width:0;display:flex;align-items:center;background:var(--bg);border-radius:12px;border:1.5px solid transparent;transition:border .15s}
+.inwrap:focus-within{border-color:var(--accent);background:#fff}
+.inwrap span{padding:0 0 0 14px;color:var(--muted);font-weight:600}
+.inwrap span.suf{padding:0 14px 0 0}
+.inwrap input{flex:1;min-width:0;border:none;background:transparent;padding:13px 14px;font-size:17px;font-weight:600;outline:none}
+.inwrap input:disabled{color:#8a93a5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details.adv{margin-top:4px}
+details.adv summary{cursor:pointer;font-weight:600;color:var(--accent);list-style:none;padding:6px 0}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv[open] summary{margin-bottom:10px}
+.wrow{display:grid;grid-template-columns:120px 1fr 48px;gap:10px;align-items:center;margin-bottom:6px;font-size:14.5px}
+.wrow b{text-align:right;color:var(--accent)}
+input[type=range]{accent-color:var(--accent);width:100%}
+
+/* theory */
+details.theory{background:var(--accent-soft);border-radius:14px;padding:12px 14px;margin:14px 0 0;font-size:14px}
+details.theory summary{cursor:pointer;font-weight:700;color:var(--accent);list-style:none}
+details.theory summary::-webkit-details-marker{display:none}
+details.theory summary::after{content:" ›";}
+details.theory[open] summary::after{content:" ⌄"}
+details.theory p{margin:8px 0 0}
+
+/* lock status */
+.status{display:flex;gap:12px;align-items:center;border-radius:14px;padding:12px 14px;font-size:14px}
+.status.locked{background:var(--keep-soft);color:#14603a}
+.status.open{background:var(--test-soft);color:#6b4a00}
+.status .ic{font-size:22px}
+
+/* channels */
+.chtabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.chtabs::-webkit-scrollbar{display:none}
+.chtab{flex:none;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+.chtab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chtab .d{width:8px;height:8px;border-radius:50%;background:#c3c8d3}
+.chtab .d.ok{background:var(--keep)}.chtab .d.bad{background:var(--stop)}.chtab .d.unc{background:var(--test)}
+.chtab.add{color:var(--accent);border-style:dashed}
+.month{display:grid;grid-template-columns:52px 1fr 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.month .m{font-weight:700;color:var(--muted);font-size:14px}
+.month .inwrap input{padding:11px 10px;font-size:16px}
+.month.head{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.namein{border:none;background:transparent;font-size:20px;font-weight:800;padding:0;width:100%;outline:none;border-bottom:2px dashed transparent}
+.namein:focus{border-bottom-color:var(--accent)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;background:var(--bg)}
+.pill.ok{background:var(--keep-soft);color:var(--keep)}.pill.bad{background:var(--stop-soft);color:var(--stop)}
+.pill.unc{background:var(--test-soft);color:var(--test)}.pill.risk{background:var(--accent-soft);color:var(--accent)}
+
+/* segmented */
+.q{margin-bottom:14px}
+.q .ql{font-weight:600;font-size:14.5px;margin-bottom:7px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:9px 13px;border-radius:11px;background:var(--bg);font-weight:600;font-size:14px;border:1.5px solid transparent}
+.seg button.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.flag{border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px}
+.flag.red{background:var(--stop-soft);color:#7d1f1f}.flag.amber{background:var(--test-soft);color:#6b4a00}.flag.green{background:var(--keep-soft);color:#14603a}
+
+/* results */
+.sumrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.sum{border-radius:16px;padding:14px;text-align:center}
+.sum .n{font-size:30px;font-weight:800;line-height:1}
+.sum span{font-weight:700;font-size:13px;letter-spacing:.5px}
+.sum.STOP{background:var(--stop-soft);color:var(--stop)}.sum.KEEP{background:var(--keep-soft);color:var(--keep)}.sum.TEST{background:var(--test-soft);color:var(--test)}
+.banner{background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+.banner b{color:#9fbaf5}
+.vcard{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.vhead{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.vhead h3{margin:0;font-size:17px;flex:1}
+.vhead .meta{font-size:13px;color:var(--muted);font-weight:500;display:block}
+.badge{font-weight:800;letter-spacing:.8px;border-radius:10px;padding:6px 12px;color:#fff;font-size:13.5px}
 .badge.STOP{background:var(--stop)}.badge.KEEP{background:var(--keep)}.badge.TEST{background:var(--test)}
-.scorebar{height:8px;background:#eef0f4;border-radius:99px;margin:10px 0 3px;overflow:hidden}
-.scorebar div{height:100%;background:var(--accent);border-radius:99px}
-.v ul{margin:8px 0;padding-left:18px;font-size:13.5px}
-.v li{margin-bottom:4px}
-.testplan{background:var(--test-soft);border-radius:8px;padding:9px 11px;font-size:13px;margin-top:6px}
-.ttag{font-size:12px;color:var(--accent);margin-top:8px;font-weight:600}
-.sim-row{display:grid;grid-template-columns:130px 1fr 90px 90px 110px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-.sim-row.head{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.sim-row .num{text-align:right;font-variant-numeric:tabular-nums}
-.alloc{border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:600}
-.alloc.ok{background:var(--keep-soft);color:var(--keep)}
-.alloc.over{background:var(--stop-soft);color:var(--stop)}
-.alloc.under{background:var(--test-soft);color:var(--test)}
-.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.compare .sbox .n{font-size:20px}
-.delta.up{color:var(--keep)}.delta.down{color:var(--stop)}
-.log{list-style:none;padding:0;margin:0;font-size:13.5px}
-.log li{padding:8px 10px;border-bottom:1px solid var(--line);display:flex;gap:10px}
-.log li time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.log li.warn{background:var(--stop-soft)}
-.log li.ok{background:var(--keep-soft)}
-.nav-bottom{display:flex;justify-content:space-between;margin-top:6px}
-.muted{color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media (max-width:820px){
-  .kpis{grid-template-columns:repeat(2,1fr)}
-  .grid2,.grid3,.bias .q,.summary,.compare{grid-template-columns:1fr}
-  .sim-row{grid-template-columns:100px 1fr 70px;}
-  .sim-row .hide-m{display:none}
+.badge.sm{font-size:10.5px;padding:3px 7px;border-radius:7px}
+.vstripe{width:5px;align-self:stretch;border-radius:5px}
+.vstripe.STOP{background:var(--stop)}.vstripe.KEEP{background:var(--keep)}.vstripe.TEST{background:var(--test)}
+.chev{color:var(--muted);transition:transform .2s}
+.vcard.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:0 16px 16px}
+.vcard.open .vbody{display:block}
+.vbody ul{margin:6px 0;padding-left:18px;font-size:14.5px}
+.vbody li{margin-bottom:5px}
+.scorebar{height:8px;background:var(--bg);border-radius:9px;overflow:hidden;margin:2px 0 4px}
+.scorebar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.testplan{background:var(--test-soft);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px}
+.ttag{font-size:12.5px;color:var(--accent);font-weight:700;margin-top:10px}
+
+/* simulator */
+.simrow{padding:12px 0;border-bottom:1px solid var(--line)}
+.simrow:last-child{border-bottom:none}
+.simtop{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.simtop b{flex:1}
+.simtop .amt{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.simsub{font-size:12.5px;color:var(--muted)}
+.alloc{border-radius:12px;padding:11px 14px;font-weight:700;font-size:14.5px;margin-bottom:12px}
+.alloc.ok{background:var(--keep-soft);color:var(--keep)}.alloc.over{background:var(--stop-soft);color:var(--stop)}.alloc.under{background:var(--test-soft);color:var(--test)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px}
+.kpi .l{font-size:12.5px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:22px;font-weight:800;margin:2px 0}
+.kpi .d{font-size:13px;font-weight:700}
+.up{color:var(--keep)}.down{color:var(--stop)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+
+/* record */
+.log{list-style:none;margin:0;padding:0;font-size:14px}
+.log li{padding:10px 12px;border-radius:10px;margin-bottom:6px;background:var(--bg)}
+.log li time{display:block;font-size:12px;color:var(--muted)}
+.log li.warn{background:var(--stop-soft)}.log li.ok{background:var(--keep-soft)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
+
+/* gate + toast + sheet */
+.gate{text-align:center;padding:30px 18px}
+.gate .ic{font-size:40px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14.5px;opacity:0;pointer-events:none;transition:all .25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sheet-bg{position:fixed;inset:0;background:rgba(18,26,44,.45);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.show{display:flex}
+.sheet{background:#fff;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:560px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{margin:0 0 6px;font-size:20px}
+.sheet p{color:var(--muted);margin:0 0 16px}
+.sheet .btn{width:100%;margin-bottom:8px}
+@media (min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:22px}}
+@media (max-width:640px){
+  .how,.kpis{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .title{font-size:23px}
+  .progress .lbl{font-size:10.5px}
+  .month{grid-template-columns:36px 1fr 1fr 1fr;gap:6px}
+  .month .inwrap span{display:none}
+  .month .inwrap input{padding:11px 8px}
+  .month.head span:not(:first-child)::after{content:""}
 }
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">
+<header class="appbar">
+  <div class="appbar-in">
     <div class="logo">M</div>
-    <div>
-      <h1>MarketWise</h1>
-      <p>Decide on evidence, not habit, which marketing channels to STOP, KEEP and TEST.</p>
-    </div>
+    <div><h1>MarketWise</h1><div class="sub" id="barSub">Smart marketing budget planner</div></div>
+    <div class="sp"></div>
+    <button class="iconbtn" id="btnHome" title="Start over" aria-label="Start over">⟲</button>
   </div>
-  <div class="hdr-actions">
-    <button id="btnDemo" title="Reload the demo café chain">Load demo</button>
-    <button id="btnBlank" title="Start with empty channel data">Start blank</button>
-  </div>
+  <nav class="progress" id="progress"></nav>
 </header>
 
 <main>
-  <div class="kpis" id="kpis"></div>
+  <!-- 0 WELCOME -->
+  <section class="screen" data-s="0">
+    <div class="hero">
+      <div class="logo big">M</div>
+      <h2>Where should your marketing money go?</h2>
+      <p>Stop paying for channels out of habit. MarketWise tells you which ones to <b style="color:var(--stop)">stop</b>, <b style="color:var(--keep)">keep</b> and <b style="color:var(--test)">test</b>, based on evidence.</p>
+    </div>
+    <div class="how">
+      <div class="card"><div class="n">1</div><b>Set your targets</b><span>Decide what "good" means before looking</span></div>
+      <div class="card"><div class="n">2</div><b>Add your numbers</b><span>3 months of spend and sales per channel</span></div>
+      <div class="card"><div class="n">3</div><b>Get clear answers</b><span>Stop · Keep · Test, plus a new budget split</span></div>
+    </div>
+    <div class="cta">
+      <button class="btn primary" id="btnStartDemo">☕ Try it with a demo café</button>
+      <button class="btn plain" id="btnStartBlank">Use my own numbers</button>
+      <p style="text-align:center;color:var(--muted);font-size:13px;margin:6px 0 0">Takes about 3 minutes · nothing to install</p>
+    </div>
+  </section>
 
-  <nav class="stepper" id="stepper"></nav>
-
-  <!-- STEP 1 -->
-  <section class="step" data-step="1">
+  <!-- 1 TARGETS -->
+  <section class="screen" data-s="1">
+    <div class="title">Set your targets</div>
+    <p class="intro">Decide what a channel must achieve <b>before</b> you look at the results. You'll lock these in.</p>
+    <div id="lockStatus"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="field"><label>Company</label><div class="inwrap"><input type="text" data-k="company"></div></div>
+      <div class="field"><label>Monthly marketing budget</label><div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" step="100" data-k="budget"></div><small>This stays fixed. Money only moves between channels.</small></div>
+    </div>
     <div class="card">
-      <h2>Step 1 · Set and lock your pass mark</h2>
-      <p class="lead">Decide what "good enough" means <b>before</b> you look at any results. Once locked, every channel is judged against these numbers.</p>
+      <h3>Pass mark</h3>
+      <p class="hint">A channel must hit both to be kept.</p>
       <div class="grid2">
-        <div>
-          <h3>Company and budget</h3>
-          <label class="f">Company<input type="text" data-k="company"></label>
-          <label class="f">Monthly marketing budget (€)<span class="h">Fixed: the budget does not grow, so money only moves between channels.</span><input type="number" min="0" step="100" data-k="budget"></label>
-          <h3 style="margin-top:14px">Pass mark</h3>
-          <div class="grid2">
-            <label class="f">Minimum ROI (%)<span class="h">(revenue − spend) ÷ spend</span><input type="number" step="5" data-k="minROI"></label>
-            <label class="f">Maximum cost per conversion (€)<span class="h">spend ÷ conversions</span><input type="number" step="1" min="1" data-k="maxCPA"></label>
-          </div>
-          <h3 style="margin-top:6px">Evidence rule</h3>
-          <div class="grid2">
-            <label class="f">Months of data needed<input type="number" min="1" max="3" step="1" data-k="minMonths"></label>
-            <label class="f">Conversions needed<input type="number" min="0" step="5" data-k="minConv"></label>
-          </div>
-          <div class="grid2">
-            <label class="f">Test budget cap (% of budget per channel)<input type="number" min="0" max="50" step="1" data-k="testCap"></label>
-            <label class="f">Test length (weeks)<input type="number" min="1" max="26" step="1" data-k="testWeeks"></label>
-          </div>
+        <div class="field"><label>Return on spend at least</label><div class="inwrap"><input type="number" inputmode="numeric" step="5" data-k="minROI"><span class="suf">%</span></div><small>100% = every €1 brings back €2</small></div>
+        <div class="field"><label>Cost per sale at most</label><div class="inwrap"><span>€</span><input type="number" inputmode="decimal" step="1" min="1" data-k="maxCPA"></div><small>How much you can pay to win one customer</small></div>
+      </div>
+      <details class="adv">
+        <summary>⚙️ Advanced settings</summary>
+        <div class="grid2">
+          <div class="field"><label>Months of data needed</label><div class="inwrap"><input type="number" min="1" max="3" data-k="minMonths"></div></div>
+          <div class="field"><label>Sales needed</label><div class="inwrap"><input type="number" min="0" step="5" data-k="minConv"></div></div>
+          <div class="field"><label>Test budget cap</label><div class="inwrap"><input type="number" min="0" max="50" data-k="testCap"><span class="suf">% of budget</span></div></div>
+          <div class="field"><label>Test length</label><div class="inwrap"><input type="number" min="1" max="26" data-k="testWeeks"><span class="suf">weeks</span></div></div>
         </div>
-        <div>
-          <h3>Decision criteria and weights</h3>
-          <p class="muted" style="margin-top:0;font-size:13.5px">How much does each criterion matter to you? The weights decide each channel's score and how the remaining budget is split.</p>
-          <div class="weights" id="weights"></div>
-          <div class="theory">
-            <b class="t">Theory · A pass mark set in advance</b>
-            If the team agrees the standard <i>before</i> seeing the data, nobody can quietly move the goalposts to save a favourite channel. It also guards against <b>confirmation bias</b>: we judge the evidence against a fixed bar instead of reading it the way we want.
-          </div>
-          <div class="theory">
-            <b class="t">Theory · Decision criteria</b>
-            A good decision lists its criteria and weights them openly. Then the choice can be explained, compared and repeated next quarter.
-          </div>
-          <div id="lockArea"></div>
-        </div>
-      </div>
+        <label style="font-weight:600;font-size:14.5px;display:block;margin:4px 0 8px">What matters most? (decision criteria)</label>
+        <div id="weights"></div>
+      </details>
+      <details class="theory"><summary>📘 Theory: a pass mark set in advance</summary>
+        <p>If the team agrees the standard <b>before</b> seeing the data, nobody can quietly move the goalposts to save a favourite channel. It also protects against <b>confirmation bias</b>, reading the data the way we want. Listing weighted <b>decision criteria</b> makes the choice open, comparable and repeatable.</p></details>
     </div>
-    <div class="nav-bottom"><span></span><button class="primary" data-go="2">Next: enter evidence →</button></div>
   </section>
 
-  <!-- STEP 2 -->
-  <section class="step" data-step="2">
-    <div class="card">
-      <div class="row"><h2>Step 2 · Channel evidence (last 3 months)</h2><span class="spacer"></span><button id="btnAdd">+ Add channel</button></div>
-      <p class="lead">Enter monthly spend, conversions and revenue for each channel. A month with €0 spend counts as "no data".</p>
-      <div class="channels" id="channels"></div>
-      <div class="theory">
-        <b class="t">Theory · Decisions under risk vs uncertainty</b>
-        <b>Risk</b>: we have enough history to estimate the likely outcome, so we can score the channel and decide. <b>Uncertainty</b>: a new channel has no reliable data, so we can't calculate odds. Then the right move is not to guess but to <b>buy information</b> with a small, capped test.
-      </div>
-    </div>
-    <div class="nav-bottom"><button data-go="1">← Back</button><button class="primary" data-go="3">Next: sunk cost check →</button></div>
+  <!-- 2 DATA -->
+  <section class="screen" data-s="2">
+    <div class="title">Add your numbers</div>
+    <p class="intro">For each channel, enter the last 3 months. Tap a channel to switch.</p>
+    <div class="chtabs" id="chtabs"></div>
+    <div class="card" id="chcard"></div>
+    <details class="theory"><summary>📘 Theory: risk vs uncertainty</summary>
+      <p><b>Risk:</b> there's enough history to estimate the outcome, so we can score the channel. <b>Uncertainty:</b> a new channel has no reliable data, so the odds can't be calculated. Then we don't guess. We <b>buy information</b> with a small, capped test.</p></details>
   </section>
 
-  <!-- STEP 3 -->
-  <section class="step" data-step="3">
-    <div class="card">
-      <h2>Step 3 · Sunk cost and escalation check</h2>
-      <p class="lead">Answer honestly for each channel <b>before</b> you read the verdicts. MarketWise compares your instinct with the evidence and flags biased reasoning.</p>
-      <div id="bias"></div>
-      <div class="theory">
-        <b class="t">Theory · Sunk cost and escalation of commitment</b>
-        Money already spent is gone whatever we decide now, so the only question is future return. <b>Escalation of commitment</b> means putting more money into a failing course of action because of what we have already invested, because of pride, or because "we always did it". The key test: <i>would we start this channel today, knowing what we know?</i>
-      </div>
-    </div>
-    <div class="nav-bottom"><button data-go="2">← Back</button><button class="primary" data-go="4">Next: see verdicts →</button></div>
+  <!-- 3 GUT CHECK -->
+  <section class="screen" data-s="3">
+    <div class="title">Honest gut check</div>
+    <p class="intro">Before you see the results, answer 3 quick questions per channel. MarketWise will spot biased thinking.</p>
+    <div id="bias"></div>
+    <details class="theory"><summary>📘 Theory: sunk cost and escalation of commitment</summary>
+      <p>Money already spent is gone whatever we decide now, so only future return matters. <b>Escalation of commitment</b> is putting more money into a failing channel because of past investment, pride or habit. The key test: <i>would we start this today, knowing what we know?</i></p></details>
   </section>
 
-  <!-- STEP 4 -->
-  <section class="step" data-step="4">
-    <div class="card">
-      <h2>Step 4 · Verdicts: STOP · KEEP · TEST</h2>
-      <p class="lead">Each channel is judged against the pass mark you locked, not against how anyone feels today.</p>
-      <div id="verdicts"></div>
-      <div class="theory">
-        <b class="t">Theory · Planning → control</b>
-        Set the goal (pass mark), measure actual performance, compare it with the standard and act on the gap. <b>KEEP</b> = meets the standard. <b>STOP</b> = consistently below it. <b>TEST</b> = not enough evidence yet, so run a capped experiment with a decision date.
-      </div>
-    </div>
-    <div class="nav-bottom"><button data-go="3">← Back</button><button class="primary" data-go="5">Next: budget simulator →</button></div>
+  <!-- 4 RESULTS -->
+  <section class="screen" data-s="4">
+    <div class="title">Your results</div>
+    <p class="intro">Each channel is judged against the targets you locked. Tap a channel for the reasons.</p>
+    <div id="verdicts"></div>
+    <details class="theory"><summary>📘 Theory: planning → control</summary>
+      <p>Set the goal (pass mark), measure actual performance, compare it with the standard and act on the gap. <b>Keep</b> = meets it. <b>Stop</b> = consistently below. <b>Test</b> = not enough evidence yet, so run a capped experiment with a decision date.</p></details>
   </section>
 
-  <!-- STEP 5 -->
-  <section class="step" data-step="5">
-    <div class="card">
-      <div class="row"><h2>Step 5 · Budget simulator</h2><span class="spacer"></span>
-        <button id="btnCurrent">Reset to current split</button>
-        <button class="primary" id="btnSuggest">Apply MarketWise suggestion</button></div>
-      <p class="lead">Move money between channels and compare the projected monthly results. The total budget stays fixed.</p>
-      <div id="sim"></div>
-      <div class="theory">
-        <b class="t">Theory · Opportunity cost and stated assumptions</b>
-        With a fixed budget, every euro left in a STOP channel is a euro missing from a better one. The projection assumes each channel's cost per conversion stays as it was (real channels show diminishing returns), and untested channels use your pass-mark cost as a placeholder. Stating assumptions openly is part of deciding under uncertainty.
-      </div>
-    </div>
-    <div class="nav-bottom"><button data-go="4">← Back</button><button class="primary" data-go="6">Next: decision record →</button></div>
+  <!-- 5 BUDGET -->
+  <section class="screen" data-s="5">
+    <div class="title">Plan your budget</div>
+    <p class="intro">Drag the sliders or tap <b>Use recommended split</b>. Your total budget stays the same.</p>
+    <div id="sim"></div>
+    <details class="theory"><summary>📘 Theory: opportunity cost and stated assumptions</summary>
+      <p>With a fixed budget, every euro left in a STOP channel is a euro missing from a better one. Projections assume each channel's cost per sale stays the same (real channels show diminishing returns). Untested channels use your target cost. Being open about assumptions is part of deciding under uncertainty.</p></details>
   </section>
 
-  <!-- STEP 6 -->
-  <section class="step" data-step="6">
-    <div class="card">
-      <div class="row"><h2>Decision record</h2><span class="spacer"></span><button class="primary" id="btnDownload">Download record (.txt)</button></div>
-      <p class="lead">An audit trail of what the team agreed and when. Any change to the pass mark after it was locked is shown in red.</p>
-      <div id="recordSummary"></div>
-      <h3 style="margin-top:16px">Audit log</h3>
-      <ul class="log" id="log"></ul>
-    </div>
-    <div class="nav-bottom"><button data-go="5">← Back</button><span></span></div>
+  <!-- 6 RECORD -->
+  <section class="screen" data-s="6">
+    <div class="title">Decision record</div>
+    <p class="intro">What the team agreed and when. Share it so everyone is held to the same targets.</p>
+    <div id="record"></div>
   </section>
 </main>
-<footer>MarketWise · Topic 10 Hackathon · Challenge M3 "Where should the money go?" · Demo data is fictional.</footer>
+
+<div class="bottombar" id="bottombar"><div class="bottombar-in">
+  <button class="btn plain" id="btnBack">←</button>
+  <button class="btn primary" id="btnNext">Continue</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<div class="sheet-bg" id="sheet"><div class="sheet" id="sheetIn"></div></div>
 
 <script>
-/* ---------- constants ---------- */
 const MONTHS = ["Sep","Oct","Nov"];
-const REASONS = {
-  results:"Its results justify it",
-  lastyear:"It's what we did last year",
-  invested:"We've already invested a lot in it",
-  relationship:"Relationship with an agency or rep",
-  unsure:"Not sure"
-};
-const INSTINCTS = {keep:"Keep as is", increase:"Increase budget", test:"Test carefully", stop:"Stop it"};
-const STORE_KEY = "marketwise-v1";
-
+const REASONS = {results:"Good results",lastyear:"We did it last year",invested:"Already invested a lot",relationship:"Agency / rep relationship",unsure:"Not sure"};
+const INSTINCTS = {keep:"Keep",increase:"Spend more",test:"Test",stop:"Stop"};
+const TODAY = {yes:"Yes",no:"No",unsure:"Not sure"};
+const STORE_KEY = "marketwise-v2";
 const DEMO = {
   company:"Pupa & Co. cafés (Vilnius)",
   budget:5000, minROI:100, maxCPA:25, minMonths:3, minConv:40, testCap:10, testWeeks:6,
@@ -291,13 +346,11 @@ const DEMO = {
     {name:"Email",      m:[[300,25,1000],[300,28,1150],[300,30,1250]],    q:{today:"yes",reason:"results",instinct:"stop"}},
     {name:"TikTok",     m:[[0,0,0],[0,0,0],[1000,30,1100]],               q:{today:"unsure",reason:"unsure",instinct:"test"}}
   ],
-  locked:false, lockedAt:null, lockedSnapshot:null, log:[], sim:null, step:1
+  locked:false, lockedAt:null, log:[], sim:null, step:0, ch:0, open:{}
 };
-
 let S;
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
-
 /* ---------- helpers ---------- */
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function nowStr(){ const d=new Date(); return d.toLocaleDateString("en-GB")+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit"}); }
@@ -421,249 +474,230 @@ function project(A,split){
   });
 }
 
-/* ---------- rendering ---------- */
-const STEPS = [
-  [1,"1 · Pass mark","Set & lock targets"],
-  [2,"2 · Evidence","Channel data"],
-  [3,"3 · Bias check","Sunk cost test"],
-  [4,"4 · Verdicts","Stop · Keep · Test"],
-  [5,"5 · Simulator","Move the budget"],
-  [6,"Record","Audit trail"]
-];
-function renderStepper(){
-  $("#stepper").innerHTML = STEPS.map(([n,t,s])=>{
-    const lock = (n>=4 && n<=5 && !S.locked) ? '<span class="lockico">🔒</span>' : (n===1 && S.locked ? '<span class="lockico">✅</span>' : "");
-    return `<button data-go="${n}" class="${S.step===n?"active":""}">${lock}${t}<small>${s}</small></button>`;
-  }).join("");
-  $$("section.step").forEach(sec=>sec.classList.toggle("active", +sec.dataset.step===S.step));
+
+/* ---------- UI helpers ---------- */
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2600); }
+function sheet(html){ $("#sheetIn").innerHTML=html; $("#sheet").classList.add("show"); }
+function closeSheet(){ $("#sheet").classList.remove("show"); }
+
+const STEPS = [[1,"Targets"],[2,"Numbers"],[3,"Gut check"],[4,"Results"],[5,"Budget"],[6,"Record"]];
+const NEXT_LABEL = {1:null,2:"Continue to gut check →",3:"Show my results →",4:"Plan my budget →",5:"See decision record →",6:"⬇ Download record"};
+
+function go(n){ S.step=n; renderNav(); renderScreen(n); save(); window.scrollTo({top:0,behavior:"smooth"}); }
+
+function renderNav(){
+  const st=S.step;
+  $("#progress").style.display = st===0 ? "none" : "flex";
+  $("#progress").innerHTML = STEPS.map(([n,l])=>`<button data-go="${n}" class="${n<st?"done":n===st?"cur":""}"><div class="bar"><i></i></div><span class="lbl">${(n>=4&&n<=5&&!S.locked)?"🔒 ":""}${l}</span></button>`).join("");
+  $$(".screen").forEach(x=>x.classList.toggle("on", +x.dataset.s===st));
+  $("#barSub").textContent = st===0 ? "Smart marketing budget planner" : S.company;
+  const bb=$("#bottombar"); bb.classList.toggle("hide", st===0);
+  const nx=$("#btnNext");
+  if(st===1) nx.textContent = S.locked ? "Continue →" : "🔒 Lock targets & continue";
+  else nx.textContent = NEXT_LABEL[st]||"Continue →";
+}
+function renderScreen(n){
+  if(n===1) renderTargets();
+  if(n===2) renderData();
+  if(n===3) renderBias();
+  if(n===4) renderVerdicts();
+  if(n===5) renderSim();
+  if(n===6) renderRecord();
 }
 
-function renderKPIs(){
-  let spend=0,conv=0,rev=0;
-  S.channels.forEach(c=>c.m.forEach(([s,cv,r])=>{spend+=+s||0;conv+=+cv||0;rev+=+r||0;}));
-  const roi = spend>0?(rev-spend)/spend*100:null;
-  const k = [
-    ["Monthly budget",eur(S.budget),"fixed"],
-    ["Spend",eur(spend),"last 3 months"],
-    ["Revenue",eur(rev),"last 3 months"],
-    ["ROI",pct(roi),"pass mark ≥ "+S.minROI+"%"],
-    ["Conversions",Math.round(conv).toLocaleString("en-US"),"cost/conv. "+(conv>0?eur2(spend/conv):"–")]
-  ];
-  $("#kpis").innerHTML = k.map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="kv">${v}</div><div class="s">${s}</div></div>`).join("");
-}
-
-function renderSetup(){
-  $$("[data-k]").forEach(el=>{ el.value = S[el.dataset.k]; el.disabled = S.locked && el.dataset.k!=="company"; });
-  const W=[["roi","ROI"],["cpa","Cost / conv."],["trend","Trend"]], n=normWeights();
+/* step 1 */
+function renderTargets(){
+  $$("[data-k]").forEach(el=>{ el.value=S[el.dataset.k]; el.disabled = S.locked && el.dataset.k!=="company"; });
+  const W=[["roi","Return on spend"],["cpa","Cost per sale"],["trend","Improving trend"]], n=normWeights();
   $("#weights").innerHTML = W.map(([k,l])=>`<div class="wrow"><span>${l}</span><input type="range" min="0" max="100" step="5" data-w="${k}" value="${S.weights[k]}" ${S.locked?"disabled":""}><b id="w-${k}">${Math.round(n[k]*100)}%</b></div>`).join("");
-  renderLock();
+  $("#lockStatus").innerHTML = S.locked
+    ? `<div class="status locked"><span class="ic">🔒</span><div style="flex:1"><b>Targets locked</b><br>${esc(S.lockedAt)}</div><button class="btn sm plain" id="btnUnlock">Change</button></div>`
+    : `<div class="status open"><span class="ic">🔓</span><div><b>Not locked yet.</b> Results stay hidden until you lock your targets.</div></div>`;
 }
 function updateWeightLabels(){ const n=normWeights(); ["roi","cpa","trend"].forEach(k=>{ const e=$("#w-"+k); if(e) e.textContent=Math.round(n[k]*100)+"%"; }); }
 
-function renderLock(){
-  let h;
-  if(S.locked){
-    h = `<div class="lockbox locked">🔒 <b>Pass mark locked</b> on ${esc(S.lockedAt)}.<br>
-      ROI ≥ ${S.minROI}% · cost/conv. ≤ €${S.maxCPA} · evidence: ${S.minMonths} months &amp; ${S.minConv} conversions.
-      <div class="row" style="margin-top:8px"><button id="btnUnlock">Unlock…</button></div>
-      <div id="unlockConfirm"></div></div>`;
-  } else {
-    h = `<div class="lockbox open">🔓 <b>Not locked yet.</b> Verdicts and the simulator stay hidden until the team commits to these targets.
-      <div class="row" style="margin-top:8px"><button class="primary" id="btnLock">🔒 Lock pass mark &amp; criteria</button></div></div>`;
-  }
-  $("#lockArea").innerHTML = h;
+/* step 2 */
+function chStatus(a){
+  if(!S.locked) return "";
+  if(a.evidence==="uncertainty") return "unc";
+  return (a.roi>=S.minROI && a.cpa!==null && a.cpa<=S.maxCPA) ? "ok" : "bad";
 }
-
-function renderChannels(){
-  $("#channels").innerHTML = S.channels.map((c,i)=>`
-    <div class="ch">
-      <div class="ch-head"><input type="text" value="${esc(c.name)}" data-ci="${i}" data-cf="name" aria-label="Channel name">
-      <button class="ghost" data-del="${i}" title="Remove channel">✕</button></div>
-      <table class="mini"><tr><th></th><th>Spend €</th><th>Conversions</th><th>Revenue €</th></tr>
-      ${c.m.map((row,mi)=>`<tr><td>${MONTHS[mi]}</td>${row.map((v,vi)=>`<td><input type="number" min="0" value="${v}" data-ci="${i}" data-mi="${mi}" data-vi="${vi}"></td>`).join("")}</tr>`).join("")}
-      </table>
-      <div class="met" id="met-${i}"></div>
-    </div>`).join("");
-  updateChannelMetrics();
-}
-function updateChannelMetrics(){
+function renderData(){
+  if(S.ch>=S.channels.length) S.ch=0;
   const A=analyseAll();
-  A.forEach((a,i)=>{
-    const el=$("#met-"+i); if(!el) return;
-    if(!S.locked){ el.innerHTML='<span class="pill unc">🔒 Performance hidden until the pass mark is locked</span>'; return; }
-    const dots = [0,1,2].map(mi=>{ const m=a.monthly.find(x=>x.i===mi); return `<span class="dot ${m?(m.pass?"ok":"bad"):""}" title="${MONTHS[mi]}: ${m?(m.pass?"meets":"misses")+" pass mark":"no data"}"></span>`; }).join("");
-    el.innerHTML = `${a.evidence==="risk"?'<span class="pill risk">Risk: measurable</span>':'<span class="pill unc">Uncertainty: too little data</span>'}
-      <span class="pill ${a.roi!==null&&a.roi>=S.minROI?"ok":"bad"}">ROI ${pct(a.roi)}</span>
-      <span class="pill ${a.cpa!==null&&a.cpa<=S.maxCPA?"ok":"bad"}">Cost/conv. ${eur2(a.cpa)}</span>
-      <span class="muted" style="font-size:12px">Months vs pass mark</span> <span class="dots">${dots}</span>`;
-  });
+  $("#chtabs").innerHTML = S.channels.map((c,i)=>`<button class="chtab ${i===S.ch?"on":""}" data-ch="${i}"><span class="d ${chStatus(A[i])}"></span>${esc(c.name)||"Untitled"}</button>`).join("")
+    + `<button class="chtab add" id="btnAdd">+ Add</button>`;
+  const i=S.ch, c=S.channels[i];
+  if(!c){ $("#chcard").innerHTML='<p class="hint">No channels yet. Tap + Add.</p>'; return; }
+  $("#chcard").innerHTML = `
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+      <input class="namein" value="${esc(c.name)}" data-ci="${i}" data-cf="name" aria-label="Channel name">
+      <button class="btn sm plain" data-del="${i}" title="Remove channel">🗑</button>
+    </div>
+    <div class="month head"><span></span><span>Spent</span><span>Sales</span><span>Revenue</span></div>
+    ${c.m.map((row,mi)=>`<div class="month"><span class="m">${MONTHS[mi]}</span>
+      <div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" value="${row[0]}" data-ci="${i}" data-mi="${mi}" data-vi="0"></div>
+      <div class="inwrap"><input type="number" inputmode="numeric" min="0" value="${row[1]}" data-ci="${i}" data-mi="${mi}" data-vi="1"></div>
+      <div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" value="${row[2]}" data-ci="${i}" data-mi="${mi}" data-vi="2"></div></div>`).join("")}
+    <p class="hint" style="margin:6px 0 0">Leave a month at €0 if the channel wasn't used.</p>
+    <div class="pills" id="pills"></div>
+    ${S.channels.length>1?`<div style="display:flex;justify-content:space-between;margin-top:14px">
+      <button class="btn sm plain" data-ch="${(i-1+S.channels.length)%S.channels.length}">← Previous</button>
+      <button class="btn sm soft" data-ch="${(i+1)%S.channels.length}">Next channel →</button></div>`:""}`;
+  updatePills();
+}
+function updatePills(){
+  const el=$("#pills"); if(!el) return;
+  const a=analyse(S.channels[S.ch]);
+  if(!S.locked){ el.innerHTML='<span class="pill unc">🔒 Results show after you lock your targets</span>'; return; }
+  el.innerHTML = `${a.evidence==="risk"?'<span class="pill risk">Enough data: measurable risk</span>':'<span class="pill unc">Not enough data: uncertainty</span>'}
+    <span class="pill ${a.roi!==null&&a.roi>=S.minROI?"ok":"bad"}">Return ${pct(a.roi)}</span>
+    <span class="pill ${a.cpa!==null&&a.cpa<=S.maxCPA?"ok":"bad"}">Cost/sale ${eur2(a.cpa)}</span>`;
+  // refresh tab dots
+  const A=analyseAll(); $$(".chtab[data-ch] .d").forEach((d,i)=>{ d.className="d "+chStatus(A[i]); });
 }
 
+/* step 3 */
+function segHTML(i,k,opts,val){ return `<div class="seg">${Object.entries(opts).map(([v,l])=>`<button class="${val===v?"on":""}" data-seg="${i}|${k}|${v}">${l}</button>`).join("")}</div>`; }
+function flagsHTML(i){
+  if(!S.locked) return '<div class="flag amber">🔒 Feedback appears after you lock your targets.</div>';
+  return biasFlags(S.channels[i], analyse(S.channels[i])).map(([t,m])=>`<div class="flag ${t}">${m}</div>`).join("");
+}
 function renderBias(){
-  const A = analyseAll();
   $("#bias").innerHTML = S.channels.map((c,i)=>{
     const q=c.q||(c.q={today:"unsure",reason:"unsure",instinct:"keep"});
-    const sel=(k,opts)=>`<select data-qi="${i}" data-qk="${k}">${Object.entries(opts).map(([v,l])=>`<option value="${v}" ${q[k]===v?"selected":""}>${l}</option>`).join("")}</select>`;
-    return `<div class="bias"><h3>${esc(c.name)}</h3>
-      <div class="q">
-        <label class="f">Would we start this channel today, knowing what we know?${sel("today",{yes:"Yes",no:"No",unsure:"Not sure"})}</label>
-        <label class="f">Main reason we pay for it now${sel("reason",REASONS)}</label>
-        <label class="f">Our instinct before seeing the verdict${sel("instinct",INSTINCTS)}</label>
-      </div>
-      <div id="flags-${i}">${S.locked ? biasFlags(c,A[i]).map(([t,m])=>`<div class="flag ${t}">${m}</div>`).join("") : '<div class="flag amber">🔒 Flags appear once the pass mark is locked.</div>'}</div>
-    </div>`;
+    return `<div class="card"><h3 style="margin-bottom:12px">${esc(c.name)}</h3>
+      <div class="q"><div class="ql">Would we start this channel today?</div>${segHTML(i,"today",TODAY,q.today)}</div>
+      <div class="q"><div class="ql">Why do we pay for it now?</div>${segHTML(i,"reason",REASONS,q.reason)}</div>
+      <div class="q" style="margin-bottom:4px"><div class="ql">Our gut feeling</div>${segHTML(i,"instinct",INSTINCTS,q.instinct)}</div>
+      <div id="flags-${i}">${flagsHTML(i)}</div></div>`;
   }).join("");
 }
 
+/* step 4 */
+function gate(){ return `<div class="card gate"><div class="ic">🔒</div><h3>Lock your targets first</h3><p class="hint">Results only appear after the team commits to its targets. That's what stops the goalposts moving.</p><button class="btn primary" data-go="1">Go to targets</button></div>`; }
 function renderVerdicts(){
-  if(!S.locked){ $("#verdicts").innerHTML = gate(); return; }
-  const A=analyseAll();
-  const cnt={STOP:0,KEEP:0,TEST:0}; A.forEach(a=>cnt[a.verdict]++);
-  const freed = A.filter(a=>a.verdict==="STOP").reduce((x,a)=>x+a.lastSpend,0);
-  const flagsTotal = S.channels.reduce((x,c,i)=>x+biasFlags(c,A[i]).filter(f=>f[0]==="red").length,0);
-  const decDate = addDays(new Date(), 7*(+S.testWeeks||6)).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
-  const cap = (+S.budget||0)*(+S.testCap||0)/100;
+  if(!S.locked){ $("#verdicts").innerHTML=gate(); return; }
+  const A=analyseAll(), cnt={STOP:0,KEEP:0,TEST:0}; A.forEach(a=>cnt[a.verdict]++);
+  const freed=A.filter(a=>a.verdict==="STOP").reduce((x,a)=>x+a.lastSpend,0);
+  const warn=S.channels.reduce((x,c,i)=>x+biasFlags(c,A[i]).filter(f=>f[0]==="red").length,0);
+  const decDate=addDays(new Date(),7*(+S.testWeeks||6)).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  const cap=(+S.budget||0)*(+S.testCap||0)/100;
   $("#verdicts").innerHTML = `
-    <div class="summary">
-      <div class="sbox STOP"><div class="n">${cnt.STOP}</div>STOP</div>
-      <div class="sbox KEEP"><div class="n">${cnt.KEEP}</div>KEEP</div>
-      <div class="sbox TEST"><div class="n">${cnt.TEST}</div>TEST</div>
-      <div class="sbox"><div class="n">${eur(freed)}</div>per month freed from STOP channels${flagsTotal?` · <b style="color:var(--stop)">${flagsTotal} bias warning(s)</b>`:""}</div>
-    </div>
-    <div class="verdicts">${A.map((a,i)=>{
-      const flags = biasFlags(S.channels[i],a).filter(f=>f[0]!=="green");
-      return `<div class="v ${a.verdict}">
-        <div class="v-top"><h3>${esc(a.name)}</h3><span class="badge ${a.verdict}">${a.verdict}</span></div>
-        <div class="scorebar"><div style="width:${a.evidence==="risk"?a.score:0}%"></div></div>
-        <small class="muted">${a.evidence==="risk"?`Weighted score ${a.score}/100 (50 = exactly at pass mark)`:"No score: not enough evidence"}</small>
-        <ul>${a.why.map(w=>`<li>${w}</li>`).join("")}</ul>
-        ${a.verdict==="TEST"?`<div class="testplan"><b>Test plan:</b> budget cap ${eur(Math.min(cap,a.lastSpend>0?a.lastSpend:cap))}/month for ${S.testWeeks} weeks. Decide on <b>${decDate}</b>. Success = ROI ≥ ${S.minROI}% and cost/conv. ≤ €${S.maxCPA} (set in advance).</div>`:""}
-        ${flags.map(([t,m])=>`<div class="flag ${t}">${m}</div>`).join("")}
-        <div class="ttag">📘 Theory: ${a.theory}</div>
-      </div>`;}).join("")}</div>`;
+    <div class="sumrow"><div class="sum STOP"><div class="n">${cnt.STOP}</div><span>STOP</span></div><div class="sum KEEP"><div class="n">${cnt.KEEP}</div><span>KEEP</span></div><div class="sum TEST"><div class="n">${cnt.TEST}</div><span>TEST</span></div></div>
+    <div class="banner">💡 You can free up <b>${eur(freed)} a month</b> from channels that don't work${warn?` · <b style="color:#ffb3b3">${warn} bias warning${warn>1?"s":""}</b>`:""}.</div>
+    ${A.map((a,i)=>{
+      const flags=biasFlags(S.channels[i],a).filter(f=>f[0]!=="green");
+      const short = a.verdict==="KEEP"?"Meets your targets":a.verdict==="STOP"?"Consistently below target":(a.evidence==="uncertainty"?"Not enough data yet":"Mixed results");
+      return `<div class="vcard ${S.open[i]?"open":""}" data-vc="${i}">
+        <div class="vhead" data-toggle="${i}"><span class="vstripe ${a.verdict}"></span><h3>${esc(a.name)}<span class="meta">${short}${flags.length?" · ⚠️":""}</span></h3><span class="badge ${a.verdict}">${a.verdict}</span><span class="chev">›</span></div>
+        <div class="vbody">
+          ${a.evidence==="risk"?`<div class="scorebar"><i style="width:${a.score}%"></i></div><div class="hint" style="margin:0 0 6px;font-size:12.5px">Score ${a.score}/100 (50 = exactly on target)</div>`:""}
+          <ul>${a.why.map(w=>`<li>${w}</li>`).join("")}</ul>
+          ${a.verdict==="TEST"?`<div class="testplan">🧪 <b>Test plan:</b> max ${eur(Math.min(cap,a.lastSpend>0?a.lastSpend:cap))}/month for ${S.testWeeks} weeks. Decide on <b>${decDate}</b>. Success = return ≥ ${S.minROI}% and cost/sale ≤ €${S.maxCPA}.</div>`:""}
+          ${flags.map(([t,m])=>`<div class="flag ${t}">${m}</div>`).join("")}
+          <div class="ttag">📘 Theory: ${a.theory}</div>
+        </div></div>`;}).join("")}`;
 }
 
-function gate(){ return `<div class="gate"><h3>🔒 Lock your pass mark first</h3><p>MarketWise only shows verdicts after the team has committed to its targets. That's what stops the goalposts moving.</p><button class="primary" data-go="1">Go to Step 1</button></div>`; }
-
+/* step 5 */
 function renderSim(){
-  if(!S.locked){ $("#sim").innerHTML = gate(); return; }
-  if(!S.sim || S.sim.length!==S.channels.length) S.sim = currentSplit();
+  if(!S.locked){ $("#sim").innerHTML=gate(); return; }
+  if(!S.sim||S.sim.length!==S.channels.length) S.sim=currentSplit();
   const A=analyseAll(), B=+S.budget||0;
   $("#sim").innerHTML = `
-    <div class="sim-row head"><span>Channel</span><span>Monthly budget</span><span class="num">Budget</span><span class="num hide-m">Est. conv.</span><span class="num hide-m">Est. revenue</span></div>
-    ${A.map((a,i)=>`<div class="sim-row">
-      <span><b>${esc(a.name)}</b> <span class="badge ${a.verdict}" style="font-size:10px;padding:2px 6px">${a.verdict}</span></span>
-      <input type="range" min="0" max="${Math.max(B,S.sim[i])}" step="50" value="${S.sim[i]}" data-si="${i}">
-      <span class="num" id="sb-${i}"></span><span class="num hide-m" id="sc-${i}"></span><span class="num hide-m" id="sr-${i}"></span>
-    </div>`).join("")}
+    <div class="btnrow"><button class="btn primary sm" id="btnSuggest">✨ Use recommended split</button><button class="btn plain sm" id="btnCurrent">↺ Back to current split</button></div>
     <div id="allocMsg"></div>
-    <div class="compare" id="compare"></div>`;
+    <div class="card" style="padding:6px 18px">${A.map((a,i)=>`<div class="simrow">
+      <div class="simtop"><b>${esc(a.name)}</b><span class="badge sm ${a.verdict}">${a.verdict}</span><span class="amt" id="sb-${i}"></span></div>
+      <input type="range" min="0" max="${Math.max(B,S.sim[i])}" step="50" value="${S.sim[i]}" data-si="${i}" aria-label="${esc(a.name)} budget">
+      <div class="simsub" id="ss-${i}"></div></div>`).join("")}</div>
+    <div class="kpis" id="compare"></div>
+    <p class="hint" style="margin-top:10px;font-size:12.5px">* Estimate: assumes each channel's cost per sale stays the same. Channels with no data use your target cost (€${S.maxCPA}).</p>`;
   updateSimOutputs();
 }
 function updateSimOutputs(){
-  const A=analyseAll(), B=+S.budget||0;
-  const P=project(A,S.sim), C=project(A,currentSplit());
-  P.forEach((p,i)=>{
-    $("#sb-"+i).textContent=eur(p.b);
-    $("#sc-"+i).textContent=Math.round(p.conv)+(p.assumed?"*":"");
-    $("#sr-"+i).textContent=eur(p.rev)+(p.assumed?"*":"");
-  });
-  const tot = S.sim.reduce((x,y)=>x+(+y||0),0);
-  const diff = B - tot;
-  $("#allocMsg").innerHTML = diff===0 ? `<div class="alloc ok">✅ Allocated ${eur(tot)} of ${eur(B)}: full budget used.</div>`
-    : diff>0 ? `<div class="alloc under">${eur(diff)} unallocated (kept as reserve) · allocated ${eur(tot)} of ${eur(B)}</div>`
-    : `<div class="alloc over">⛔ Over budget by ${eur(-diff)}. The budget does not grow, so take money from another channel.</div>`;
+  const A=analyseAll(), B=+S.budget||0, P=project(A,S.sim), C=project(A,currentSplit());
+  P.forEach((p,i)=>{ $("#sb-"+i).textContent=eur(p.b); $("#ss-"+i).textContent=`≈ ${Math.round(p.conv)} sales · ${eur(p.rev)} revenue${p.assumed?" *":""}`; });
+  const tot=S.sim.reduce((x,y)=>x+(+y||0),0), diff=B-tot;
+  $("#allocMsg").innerHTML = diff===0?`<div class="alloc ok">✅ All ${eur(B)} allocated</div>`
+    : diff>0?`<div class="alloc under">${eur(diff)} left over (kept in reserve)</div>`
+    : `<div class="alloc over">⛔ ${eur(-diff)} over budget. Take money from another channel.</div>`;
   const sum=(arr,k)=>arr.reduce((x,p)=>x+p[k],0);
-  const pc=sum(P,"conv"), pr=sum(P,"rev"), cc=sum(C,"conv"), cr=sum(C,"rev");
-  const proi = tot>0?(pr-tot)/tot*100:null, croi = sum(C,"b")>0?(cr-sum(C,"b"))/sum(C,"b")*100:null;
-  const d=(a,b,f)=>{ const x=a-b; return `<span class="delta ${x>=0?"up":"down"}">${x>=0?"▲":"▼"} ${f(Math.abs(x))}</span>`; };
+  const pc=sum(P,"conv"),pr=sum(P,"rev"),cc=sum(C,"conv"),cr=sum(C,"rev"),cb=sum(C,"b");
+  const proi=tot>0?(pr-tot)/tot*100:null, croi=cb>0?(cr-cb)/cb*100:null;
+  const d=(x,f)=>`<div class="d ${x>=0?"up":"down"}">${x>=0?"▲":"▼"} ${f(Math.abs(x))} vs now</div>`;
   $("#compare").innerHTML = `
-    <div class="sbox"><div class="muted">Est. monthly conversions</div><div class="n">${Math.round(pc)}</div>${d(pc,cc,v=>Math.round(v))} vs current split (${Math.round(cc)})</div>
-    <div class="sbox"><div class="muted">Est. monthly revenue</div><div class="n">${eur(pr)}</div>${d(pr,cr,eur)} vs current split (${eur(cr)})</div>
-    <div class="sbox"><div class="muted">Est. ROI</div><div class="n">${pct(proi)}</div>${proi!==null&&croi!==null?d(proi,croi,v=>Math.round(v)+" pp"):""} vs current (${pct(croi)})</div>`
-    + `<p class="muted" style="grid-column:1/-1;font-size:12.5px;margin:4px 0 0">* Assumed: channels without enough data use your pass-mark cost per conversion (€${S.maxCPA}) and the average order value. Projections assume constant cost per conversion.</p>`;
+    <div class="kpi"><div class="l">Sales / month</div><div class="v">${Math.round(pc)}</div>${d(pc-cc,v=>Math.round(v))}</div>
+    <div class="kpi"><div class="l">Revenue / month</div><div class="v">${eur(pr)}</div>${d(pr-cr,eur)}</div>
+    <div class="kpi"><div class="l">Return on spend</div><div class="v">${pct(proi)}</div>${proi!==null&&croi!==null?d(proi-croi,v=>Math.round(v)+" pts"):""}</div>`;
 }
 
+/* step 6 */
 function renderRecord(){
   const A=analyseAll();
-  $("#recordSummary").innerHTML = `<div class="grid2">
-    <div><b>Company:</b> ${esc(S.company)}<br><b>Monthly budget:</b> ${eur(S.budget)}<br>
-    <b>Pass mark:</b> ROI ≥ ${S.minROI}%, cost/conv. ≤ €${S.maxCPA}<br>
-    <b>Evidence rule:</b> ${S.minMonths} months &amp; ${S.minConv} conversions<br>
-    <b>Status:</b> ${S.locked?"🔒 Locked "+esc(S.lockedAt):"🔓 Not locked"}</div>
-    <div>${S.locked?A.map((a,i)=>`<b>${esc(a.name)}:</b> ${a.verdict}${S.sim?` → ${eur(S.sim[i]||0)}/month`:""}`).join("<br>"):"<span class='muted'>Verdicts appear after locking.</span>"}</div></div>`;
-  $("#log").innerHTML = S.log.slice().reverse().map(l=>`<li class="${l.type}"><time>${esc(l.t)}</time><span>${esc(l.msg)}</span></li>`).join("");
+  $("#record").innerHTML = `
+    <div class="card"><h3>Agreed targets</h3><dl class="kv" style="margin-top:10px">
+      <dt>Company</dt><dd>${esc(S.company)}</dd>
+      <dt>Budget</dt><dd>${eur(S.budget)} / month</dd>
+      <dt>Pass mark</dt><dd>Return ≥ ${S.minROI}% · cost/sale ≤ €${S.maxCPA}</dd>
+      <dt>Evidence</dt><dd>${S.minMonths} months & ${S.minConv} sales</dd>
+      <dt>Status</dt><dd>${S.locked?"🔒 Locked "+esc(S.lockedAt):"🔓 Not locked"}</dd></dl></div>
+    ${S.locked?`<div class="card"><h3>Decisions</h3>${A.map((a,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><b style="flex:1">${esc(a.name)}</b><span class="badge sm ${a.verdict}">${a.verdict}</span><span style="width:90px;text-align:right;font-weight:700">${S.sim?eur(S.sim[i]||0):""}</span></div>`).join("")}</div>`:""}
+    <div class="card"><h3>Audit trail</h3><p class="hint">Changing targets after seeing results shows up in red.</p>
+      <ul class="log">${S.log.slice().reverse().map(l=>`<li class="${l.type}"><time>${esc(l.t)}</time>${esc(l.msg)}</li>`).join("")}</ul></div>`;
 }
 
-function renderAll(){ renderStepper(); renderKPIs(); renderSetup(); renderChannels(); renderBias(); renderVerdicts(); renderSim(); renderRecord(); save(); }
-function refreshDerived(){ renderKPIs(); renderBias(); renderVerdicts(); renderRecord(); save(); }
+/* ---------- actions ---------- */
+function lockTargets(){
+  S.locked=true; S.lockedAt=nowStr(); const n=normWeights();
+  addLog(`Targets LOCKED: return ≥ ${S.minROI}%, cost/sale ≤ €${S.maxCPA}, evidence ${S.minMonths} months & ${S.minConv} sales. Weights: return ${Math.round(n.roi*100)}%, cost ${Math.round(n.cpa*100)}%, trend ${Math.round(n.trend*100)}%.`,"ok");
+  S.sim=null; toast("🔒 Targets locked. Now nobody can move the goalposts.");
+}
+function start(demo){
+  const log=S?S.log:[]; S=clone(DEMO); S.log=log;
+  if(!demo){ S.company="My company"; S.channels.forEach(c=>{ c.m=[[0,0,0],[0,0,0],[0,0,0]]; c.q={today:"unsure",reason:"unsure",instinct:"keep"}; }); addLog("Started with own numbers."); }
+  else addLog("Started with demo data: "+S.company+".");
+  go(1);
+}
 
-/* ---------- events ---------- */
 document.addEventListener("click", e=>{
-  const go = e.target.closest("[data-go]");
-  if(go){ S.step=+go.dataset.go; if(S.step===5) renderSim(); renderStepper(); save(); window.scrollTo({top:0,behavior:"smooth"}); return; }
-  const id = e.target.id;
-  if(id==="btnLock"){
-    S.locked=true; S.lockedAt=nowStr();
-    S.lockedSnapshot={minROI:S.minROI,maxCPA:S.maxCPA,minMonths:S.minMonths,minConv:S.minConv,weights:clone(S.weights)};
-    const n=normWeights();
-    addLog(`Pass mark LOCKED: ROI ≥ ${S.minROI}%, cost/conv. ≤ €${S.maxCPA}, evidence ${S.minMonths} months & ${S.minConv} conversions. Weights ROI ${Math.round(n.roi*100)}% / cost ${Math.round(n.cpa*100)}% / trend ${Math.round(n.trend*100)}%.`,"ok");
-    S.sim=null; renderAll(); return;
+  const t=e.target;
+  const g=t.closest("[data-go]"); if(g){ go(+g.dataset.go); return; }
+  if(t.closest("#btnStartDemo")){ start(true); return; }
+  if(t.closest("#btnStartBlank")){ start(false); return; }
+  if(t.closest("#btnHome")){ sheet(`<h3>Start over?</h3><p>Go back to the welcome screen. Your current numbers stay saved until you pick a new start.</p><button class="btn primary" id="shHome">Back to welcome</button><button class="btn plain" id="shCancel">Cancel</button>`); return; }
+  if(t.closest("#shHome")){ closeSheet(); go(0); return; }
+  if(t.closest("#shCancel") || t.id==="sheet"){ closeSheet(); return; }
+  if(t.closest("#btnBack")){ go(Math.max(0,S.step-1)); return; }
+  if(t.closest("#btnNext")){
+    if(S.step===1){ if(!S.locked) lockTargets(); go(2); return; }
+    if(S.step===6){ download(); toast("⬇ Decision record downloaded"); return; }
+    go(S.step+1); return;
   }
-  if(id==="btnUnlock"){
-    $("#unlockConfirm").innerHTML = `<div class="warnbox"><b>Moving the goalposts?</b> Changing the pass mark after seeing results is exactly the bias this step prevents. If you continue, the change is recorded in red in the decision record.
-      <div class="row" style="margin-top:8px"><button class="danger" id="btnUnlockYes">Unlock anyway (logged)</button><button id="btnUnlockNo">Keep it locked</button></div></div>`;
-    return;
-  }
-  if(id==="btnUnlockNo"){ $("#unlockConfirm").innerHTML=""; return; }
-  if(id==="btnUnlockYes"){
-    S.locked=false; addLog("⚠️ Pass mark UNLOCKED after results were visible. Possible moving of goalposts. Previous lock: "+S.lockedAt+".","warn");
-    renderAll(); return;
-  }
-  if(id==="btnAdd"){
-    S.channels.push({name:"New channel "+(S.channels.length+1), m:[[0,0,0],[0,0,0],[0,0,0]], q:{today:"unsure",reason:"unsure",instinct:"test"}});
-    S.sim=null; addLog("Channel added."); renderAll(); return;
-  }
-  const del = e.target.closest("[data-del]");
-  if(del){ const i=+del.dataset.del; addLog(`Channel removed: ${S.channels[i].name}.`); S.channels.splice(i,1); S.sim=null; renderAll(); return; }
-  if(id==="btnSuggest"){
-    const A=analyseAll(); S.sim=suggestedSplit(A);
-    addLog("Applied MarketWise suggestion: "+A.map((a,i)=>`${a.name} ${eur(S.sim[i])}`).join(", ")+".","ok");
-    renderSim(); renderRecord(); save(); return;
-  }
-  if(id==="btnCurrent"){ S.sim=currentSplit(); renderSim(); renderRecord(); save(); return; }
-  if(id==="btnDemo"){ S=clone(DEMO); addLog("Demo data loaded: "+S.company+"."); renderAll(); return; }
-  if(id==="btnBlank"){
-    const keep=S.log; S=clone(DEMO); S.company="My company"; S.log=keep;
-    S.channels.forEach(c=>{ c.m=[[0,0,0],[0,0,0],[0,0,0]]; c.q={today:"unsure",reason:"unsure",instinct:"keep"}; });
-    addLog("Started blank."); renderAll(); return;
-  }
-  if(id==="btnDownload"){ download(); return; }
+  if(t.closest("#btnUnlock")){ sheet(`<h3>⚠️ Moving the goalposts?</h3><p>Changing your targets after seeing the results is exactly the bias this step prevents. If you continue, it's recorded in red in the decision record.</p><button class="btn danger" id="shUnlock">Unlock anyway (logged)</button><button class="btn plain" id="shCancel">Keep targets locked</button>`); return; }
+  if(t.closest("#shUnlock")){ S.locked=false; addLog("⚠️ Targets UNLOCKED after results were visible. Possible moving of goalposts (previous lock: "+S.lockedAt+").","warn"); closeSheet(); renderNav(); renderTargets(); save(); toast("Targets unlocked. This is logged."); return; }
+  const ch=t.closest("[data-ch]"); if(ch){ S.ch=+ch.dataset.ch; renderData(); save(); return; }
+  if(t.closest("#btnAdd")){ S.channels.push({name:"New channel",m:[[0,0,0],[0,0,0],[0,0,0]],q:{today:"unsure",reason:"unsure",instinct:"test"}}); S.ch=S.channels.length-1; S.sim=null; addLog("Channel added."); renderData(); save(); setTimeout(()=>{const n=$(".namein"); if(n){n.focus();n.select();}},50); return; }
+  const del=t.closest("[data-del]"); if(del){ const i=+del.dataset.del; addLog("Channel removed: "+S.channels[i].name+"."); S.channels.splice(i,1); S.sim=null; S.ch=Math.max(0,i-1); renderData(); save(); toast("Channel removed"); return; }
+  const seg=t.closest("[data-seg]"); if(seg){ const [i,k,v]=seg.dataset.seg.split("|"); S.channels[+i].q[k]=v; seg.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===seg)); $("#flags-"+i).innerHTML=flagsHTML(+i); save(); return; }
+  const tg=t.closest("[data-toggle]"); if(tg){ const i=+tg.dataset.toggle; S.open[i]=!S.open[i]; tg.parentElement.classList.toggle("open",!!S.open[i]); save(); return; }
+  if(t.closest("#btnSuggest")){ const A=analyseAll(); S.sim=suggestedSplit(A); addLog("Applied recommended split: "+A.map((a,i)=>`${a.name} ${eur(S.sim[i])}`).join(", ")+".","ok"); renderSim(); save(); toast("✨ Recommended split applied"); return; }
+  if(t.closest("#btnCurrent")){ S.sim=currentSplit(); renderSim(); save(); return; }
 });
-
 document.addEventListener("input", e=>{
   const t=e.target;
-  if(t.dataset.k){ const k=t.dataset.k; S[k] = k==="company" ? t.value : (+t.value||0); renderKPIs(); updateChannelMetrics(); refreshDerived(); return; }
+  if(t.dataset.k){ const k=t.dataset.k; S[k]= k==="company"?t.value:(+t.value||0); save(); return; }
   if(t.dataset.w){ S.weights[t.dataset.w]=+t.value; updateWeightLabels(); save(); return; }
   if(t.dataset.ci!==undefined){
     const i=+t.dataset.ci;
-    if(t.dataset.cf==="name"){ S.channels[i].name=t.value; }
-    else { S.channels[i].m[+t.dataset.mi][+t.dataset.vi] = Math.max(0,+t.value||0); }
-    updateChannelMetrics(); refreshDerived(); return;
+    if(t.dataset.cf==="name"){ S.channels[i].name=t.value; const tab=$$(".chtab[data-ch]")[i]; if(tab) tab.lastChild.textContent=t.value||"Untitled"; }
+    else S.channels[i].m[+t.dataset.mi][+t.dataset.vi]=Math.max(0,+t.value||0);
+    S.sim=null; updatePills(); save(); return;
   }
   if(t.dataset.si!==undefined){ S.sim[+t.dataset.si]=+t.value; updateSimOutputs(); save(); return; }
 });
-document.addEventListener("change", e=>{
-  const t=e.target;
-  if(t.dataset.qi!==undefined){
-    const i=+t.dataset.qi; S.channels[i].q[t.dataset.qk]=t.value;
-    const A=analyseAll();
-    const box=$("#flags-"+i);
-    if(box) box.innerHTML = S.locked ? biasFlags(S.channels[i],A[i]).map(([c,m])=>`<div class="flag ${c}">${m}</div>`).join("") : '<div class="flag amber">🔒 Flags appear once the pass mark is locked.</div>';
-    renderVerdicts(); save();
-  }
-  if(t.dataset.ci!==undefined && t.dataset.cf==="name"){ S.sim=null; renderAll(); }
-});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSheet(); });
 
 function download(){
   const A=analyseAll(), L=[];
@@ -678,7 +712,7 @@ function download(){
   addLog("Decision record downloaded."); renderRecord(); save();
 }
 
-load(); renderAll();
+load(); renderNav(); renderScreen(S.step);
 </script>
 </body>
 </html>

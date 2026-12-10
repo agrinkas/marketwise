@@ -14,6 +14,8 @@ Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
 | 09:27 | Created public GitHub repo `agrinkas/marketwise` and connected it to Claude | |
 | 09:28 | First commit pushed: "First working version" | |
 | 09:29 | Turned on GitHub Pages (main / root). Live link: https://agrinkas.github.io/marketwise/ | |
+| 09:32 | Asked for an app-like, very simple and user-friendly design | Usability matters for "it works" and the video |
+| 09:45 | Redesign: welcome screen, one task per screen, progress bar, big bottom button, tap buttons instead of dropdowns, advanced settings hidden, theory in tap-to-open boxes, mobile layout | Same decision logic, easier to use |
 | __:__ | Tested the live link on laptop and phone | |
 | __:__ | *(add each change you make here, with the time)* | |
 | __:__ | Final check: live link works, README link updated, commit **"Final version"** | Before 12:40 |
