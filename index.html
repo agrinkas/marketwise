@@ -553,6 +553,34 @@ table.pt td{border-bottom:1px solid var(--hair)}
 .inwrap input{color:var(--ink)}
 .inwrap input:disabled{color:#8f8781}
 .inwrap:has(input:disabled){background:#f6f5f0;border-color:var(--hair)}
+/* info buttons (same idea as the teammate's version) */
+.info{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:5px;padding:0;border-radius:50%;border:1.5px solid var(--brand);background:#fff;color:var(--brand);font:italic 700 11px/1 Georgia,"Times New Roman",serif;cursor:pointer;position:relative;top:-.35em;vertical-align:baseline;flex:none;letter-spacing:0;text-transform:none;transition:background .15s,color .15s}
+.info::after{content:"";position:absolute;inset:-9px}
+.info:hover,.info[aria-expanded="true"]{background:var(--brand);color:#fff}
+.title .info{top:-.6em;width:17px;height:17px}
+.infohost{display:inline-flex;align-items:center}
+.infohost .info{top:0}
+.btnrow{align-items:center}
+.info-pop{position:fixed;z-index:70;width:320px;max-width:calc(100vw - 24px);background:#fff;border:1.5px solid #000;border-left:5px solid var(--sky);border-radius:8px;padding:12px 14px;box-shadow:0 12px 30px rgba(35,27,27,.18);font-size:14px;line-height:1.45;animation:fade .15s ease}
+.info-pop-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.info-pop strong{color:var(--brand);font-size:15px}
+.info-pop p{margin:0;color:var(--ink);font-weight:400;text-transform:none;letter-spacing:0}
+.info-pop::after{content:"";position:absolute;left:var(--ax,24px);top:100%;width:12px;height:12px;background:#fff;border-right:1.5px solid #000;border-bottom:1.5px solid #000;transform:translate(-50%,-6px) rotate(45deg)}
+.info-pop.below::after{top:auto;bottom:100%;transform:translate(-50%,6px) rotate(45deg);border:0;border-left:1.5px solid #000;border-top:1.5px solid #000}
+.info-close{font-size:13px;color:var(--muted);text-decoration:underline;padding:2px 0}
+@media print{.info,.info-pop{display:none!important}}
+/* about us */
+.w-top{display:flex;justify-content:flex-end;padding:16px 18px 0}
+.w-about{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);padding:8px 14px;border:1px solid var(--hair);border-radius:999px;background:rgba(255,255,255,.7);opacity:0;animation:rise .7s .45s ease forwards}
+.w-about:hover{border-color:var(--brand)}
+.about{text-align:center}
+.about-logo{width:56px;height:56px;border:2px solid #000;border-radius:13px;margin:4px auto 12px;display:block}
+.about h3{font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.about-lead{color:var(--ink)!important;font-size:15px;line-height:1.55;margin:0 auto 18px!important;max-width:440px}
+.about-rows{display:grid;gap:8px;text-align:left;margin-bottom:18px}
+.about-rows div{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--hair);border-radius:10px;font-size:14.5px}
+.about-rows .badge{justify-content:center}
+.about-tag{font-weight:600;color:var(--brand)!important;font-size:15px;letter-spacing:-.01em;margin:0 0 18px!important;line-height:1.5}
 </style>
 </head>
 <body>
@@ -568,6 +596,7 @@ table.pt td{border-bottom:1px solid var(--hair)}
 <main>
   <!-- 0 WELCOME -->
   <section class="screen welcome" data-s="0">
+    <div class="w-top"><button class="w-about" id="btnAbout">About us</button></div>
     <div class="w-wrap">
       <img class="w-logo" src="logo.png" alt="MarketWise logo">
       <h2 class="w-name">MarketWise</h2>
@@ -586,25 +615,25 @@ table.pt td{border-bottom:1px solid var(--hair)}
     <div class="cols">
     <div class="card">
       <div id="lockStatus" style="margin-bottom:12px"></div>
-      <div class="field"><label>Company</label><div class="inwrap"><input type="text" data-k="company"></div></div>
-      <div class="field" style="margin-bottom:0"><label>Monthly marketing budget</label><div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" step="100" data-k="budget"></div><small>This stays fixed. Money only moves between channels.</small></div>
+      <div class="field"><label><span data-info="company">Company</span></label><div class="inwrap"><input type="text" data-k="company"></div></div>
+      <div class="field" style="margin-bottom:0"><label><span data-info="budget">Monthly marketing budget</span></label><div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" step="100" data-k="budget"></div><small>This stays fixed. Money only moves between channels.</small></div>
     </div>
     <div class="card">
-      <h3>Pass mark</h3>
+      <h3><span data-info="passmark">Pass mark</span></h3>
       <p class="hint">A channel must hit both to be kept.</p>
       <div class="grid2 keep2">
-        <div class="field"><label>Return on spend at least</label><div class="inwrap"><input type="number" inputmode="numeric" step="5" data-k="minROI"><span class="suf">%</span></div><small>100% = every €1 brings back €2</small></div>
-        <div class="field"><label>Cost per sale at most</label><div class="inwrap"><span>€</span><input type="number" inputmode="decimal" step="1" min="1" data-k="maxCPA"></div><small>How much you can pay to win one customer</small></div>
+        <div class="field"><label><span data-info="minROI">Min. return</span></label><div class="inwrap"><input type="number" inputmode="numeric" step="5" data-k="minROI"><span class="suf">%</span></div><small>100% = every €1 brings back €2</small></div>
+        <div class="field"><label><span data-info="maxCPA">Max. cost per sale</span></label><div class="inwrap"><span>€</span><input type="number" inputmode="decimal" step="1" min="1" data-k="maxCPA"></div><small>How much you can pay to win one customer</small></div>
       </div>
       <details class="adv">
         <summary>⚙️ Advanced settings</summary>
         <div class="grid2">
-          <div class="field"><label>Months of data needed</label><div class="inwrap"><input type="number" min="1" max="3" data-k="minMonths"></div></div>
-          <div class="field"><label>Sales needed</label><div class="inwrap"><input type="number" min="0" step="5" data-k="minConv"></div></div>
-          <div class="field"><label>Test budget cap</label><div class="inwrap"><input type="number" min="0" max="50" data-k="testCap"><span class="suf">% of budget</span></div></div>
-          <div class="field"><label>Test length</label><div class="inwrap"><input type="number" min="1" max="26" data-k="testWeeks"><span class="suf">weeks</span></div></div>
+          <div class="field"><label><span data-info="minMonths">Months of data needed</span></label><div class="inwrap"><input type="number" min="1" max="3" data-k="minMonths"></div></div>
+          <div class="field"><label><span data-info="minConv">Sales needed</span></label><div class="inwrap"><input type="number" min="0" step="5" data-k="minConv"></div></div>
+          <div class="field"><label><span data-info="testCap">Test budget cap</span></label><div class="inwrap"><input type="number" min="0" max="50" data-k="testCap"><span class="suf">% of budget</span></div></div>
+          <div class="field"><label><span data-info="testWeeks">Test length</span></label><div class="inwrap"><input type="number" min="1" max="26" data-k="testWeeks"><span class="suf">weeks</span></div></div>
         </div>
-        <label style="font-weight:600;font-size:14.5px;display:block;margin:4px 0 8px">What matters most? (decision criteria)</label>
+        <label style="font-weight:600;font-size:14.5px;display:block;margin:4px 0 8px"><span data-info="weights">What matters most? (decision criteria)</span></label>
         <div id="weights"></div>
       </details>
       <details class="theory"><summary>📘 Theory: a pass mark set in advance</summary>
@@ -667,6 +696,7 @@ table.pt td{border-bottom:1px solid var(--hair)}
 </div></div>
 
 <div class="toast" id="toast"></div>
+<div id="infoPop" class="info-pop" role="dialog" hidden><div class="info-pop-head"><strong id="infoTitle"></strong><button type="button" class="info-close" id="infoClose" aria-label="Close">Close</button></div><p id="infoText"></p></div>
 <div class="sheet-bg" id="sheet"><div class="sheet" id="sheetIn"></div></div>
 
 <script>
@@ -838,17 +868,73 @@ function renderNav(){
   if(st===1) nx.textContent = S.locked ? "Continue →" : "🔒 Lock targets & continue";
   else nx.textContent = NEXT_LABEL[st]||"Continue →";
 }
+const INFO = {
+  company:["Company","Your company name. It appears on the plan and the decision record."],
+  budget:["Monthly budget","All the money you spend on marketing in a month. It is fixed: MarketWise only moves money between channels, it never adds more."],
+  passmark:["Pass mark","The minimum a channel must achieve to be kept. You set it before seeing any results, so nobody can move the goalposts later to save a favourite channel."],
+  minROI:["Return on spend","(Revenue − spend) ÷ spend. 100% means every €1 you spend brings back €2 in revenue. Below your minimum, the channel fails the pass mark."],
+  maxCPA:["Cost per sale","Spend ÷ number of sales: what it costs to win one customer. Above your maximum, the channel fails the pass mark."],
+  minMonths:["Months of data needed","How much history a channel needs before it can be judged. With less, it counts as uncertainty and gets a small TEST instead of a verdict."],
+  minConv:["Sales needed","The minimum number of sales before results can be trusted. A handful of sales can be luck, not evidence."],
+  testCap:["Test budget cap","The most one TEST channel may get, as a % of the budget. It keeps the possible loss small while you collect evidence."],
+  testWeeks:["Test length","How long a test runs. At the end there is a fixed decision date: KEEP or STOP, judged on the same pass mark."],
+  weights:["Decision criteria","How much each criterion counts in a channel's score. The score decides how the remaining budget is shared between KEEP channels."],
+  "w-roi":["Return on spend weight","How much the return on spend counts in the score."],
+  "w-cpa":["Cost per sale weight","How much a low cost per sale counts in the score."],
+  "w-trend":["Trend weight","How much it counts that the cost per sale is getting better (or worse) month by month."],
+  lock:["Locking the targets","Once locked, the targets can't be changed without it being written in red in the decision record. Results only appear after locking."],
+  spent:["Spent","Money paid for this channel in that month (ads, fees, agency)."],
+  sales:["Sales","How many customers or orders this channel brought in that month."],
+  revenue:["Revenue","The money those sales brought in."],
+  riskunc:["Risk vs uncertainty","Risk: there is enough data to estimate the outcome, so the channel can be judged. Uncertainty: too little data to calculate the odds, so we run a small capped test instead of guessing."],
+  "q-today":["Would we start it today?","The classic sunk-cost test. If you wouldn't start this channel today knowing what you know, past spending is the only thing keeping it alive."],
+  "q-reason":["Why do we pay for it?","\"We did it last year\" or \"we already invested a lot\" are about the past, not future return. They are signs of sunk-cost thinking."],
+  "q-instinct":["Our gut feeling","Write your instinct down before seeing the verdict. MarketWise then flags escalation of commitment (keeping a failing channel) and confirmation bias."],
+  freed:["Money freed","The monthly budget currently going to STOP channels. It can move to channels that meet the pass mark, or to small tests."],
+  score:["Score","0–100 from your weighted criteria. 50 means exactly on the pass mark, higher is better. Used to share the budget between KEEP channels."],
+  testplan:["Test plan","A capped amount, a fixed length and a decision date set in advance, judged on the same pass mark. That turns uncertainty into evidence."],
+  split:["Recommended split","STOP channels get €0, TEST channels get their capped test budget, and the rest goes to KEEP channels in line with their size and score. The total stays the same."],
+  estimate:["Estimates","Assumes each channel's cost per sale stays the same as before. Real channels usually get a bit less efficient with much more money, so treat these as optimistic."],
+  goals:["Goals for the month","The budget and the expected results if the plan is followed. Every channel is still judged on the pass mark."],
+  pbudget:["Budget by channel","Last month's spend next to next month's budget, with the decision and the action for each channel."],
+  weeks:["Week by week","A simple checklist: set up, scale carefully, check mid-month, then review. Fixed checkpoints are the 'control' part of planning."],
+  rules:["Rules for the month","Simple rules that protect the decision: targets stay locked, no 'we did it last year' reasoning, and past spend doesn't count."],
+  watch:["Watch out for","The bias warnings from your gut check. Bring them up in the review meeting."]
+};
 function setupTheory(){
   $$(".screen").forEach(sc=>{
-    const d=sc.querySelector("details.theory"); const t=sc.querySelector(".title"); if(!d) return;
-    const label=d.querySelector("summary").textContent.replace(/^📘\s*/,"");
+    const d=sc.querySelector("details.theory"); if(!d) return;
+    const label=d.querySelector("summary").textContent.replace(/^📘\s*/,"").replace(/^Theory:\s*/,"");
     const body=d.querySelector("p").innerHTML; d.remove();
-    const b=document.createElement("button"); b.className="theorybtn"; b.innerHTML="📘 Theory";
-    b.title=label; b.addEventListener("click",()=>sheet(`<h3>📘 ${label}</h3><div style="font-size:15px;margin-bottom:16px">${body}</div><button class="btn primary" id="shCancel">Got it</button>`));
-    if(t){ const row=document.createElement("div"); row.className="titlerow"; t.parentNode.insertBefore(row,t); row.appendChild(t); row.appendChild(b); }
-    else { const h=sc.querySelector(".plantitle"); if(h) h.after(b); }
+    const key="t-"+sc.dataset.s; INFO[key]=["Theory: "+label, body];
+    const t=sc.querySelector(".title")||sc.querySelector(".plantitle");
+    if(t){ t.innerHTML=`<span data-info="${key}">${t.innerHTML}</span>`; }
   });
 }
+function decorateInfo(root){
+  (root||document).querySelectorAll("[data-info]:not([data-idone])").forEach(el=>{
+    el.dataset.idone="1";
+    const b=document.createElement("button"); b.type="button"; b.className="info"; b.textContent="i";
+    b.dataset.ik=el.dataset.info; b.setAttribute("aria-label","What is "+(INFO[el.dataset.info]||[""])[0]+"?");
+    if(el.classList.contains("infohost")) el.appendChild(b); else el.insertAdjacentElement("afterend",b);
+  });
+}
+let infoOpen=null;
+function showInfo(btn){
+  const pop=$("#infoPop"), k=btn.dataset.ik, it=INFO[k]; if(!it) return;
+  if(infoOpen===btn){ hideInfo(); return; }
+  $$(".info[aria-expanded]").forEach(x=>x.removeAttribute("aria-expanded"));
+  btn.setAttribute("aria-expanded","true"); infoOpen=btn;
+  $("#infoTitle").textContent=it[0]; $("#infoText").innerHTML=it[1];
+  pop.hidden=false; pop.classList.remove("below");
+  const r=btn.getBoundingClientRect(), w=pop.offsetWidth, h=pop.offsetHeight;
+  let left=Math.min(Math.max(12, r.left+r.width/2-w/2), window.innerWidth-w-12);
+  let top=r.top-h-12;
+  if(top<70){ top=r.bottom+12; pop.classList.add("below"); }
+  pop.style.left=left+"px"; pop.style.top=top+"px";
+  pop.style.setProperty("--ax",(r.left+r.width/2-left)+"px");
+}
+function hideInfo(){ $("#infoPop").hidden=true; if(infoOpen) infoOpen.removeAttribute("aria-expanded"); infoOpen=null; }
 function renderScreen(n){
   if(n===1) renderTargets();
   if(n===2) renderData();
@@ -862,10 +948,10 @@ function renderScreen(n){
 function renderTargets(){
   $$("[data-k]").forEach(el=>{ el.value=S[el.dataset.k]; el.disabled = S.locked && el.dataset.k!=="company"; });
   const W=[["roi","Return on spend"],["cpa","Cost per sale"],["trend","Improving trend"]], n=normWeights();
-  $("#weights").innerHTML = W.map(([k,l])=>`<div class="wrow"><span>${l}</span><input type="range" min="0" max="100" step="5" data-w="${k}" value="${S.weights[k]}" ${S.locked?"disabled":""}><b id="w-${k}">${Math.round(n[k]*100)}%</b></div>`).join("");
+  $("#weights").innerHTML = W.map(([k,l])=>`<div class="wrow"><span><span data-info="w-${k}">${l}</span></span><input type="range" min="0" max="100" step="5" data-w="${k}" value="${S.weights[k]}" ${S.locked?"disabled":""}><b id="w-${k}">${Math.round(n[k]*100)}%</b></div>`).join("");
   $("#lockStatus").innerHTML = S.locked
-    ? `<div class="status locked"><span class="ic">🔒</span><div style="flex:1"><b>Targets locked</b><br>${esc(S.lockedAt)}</div><button class="btn sm plain" id="btnUnlock">Change</button></div>`
-    : `<div class="status open"><span class="ic">🔓</span><div><b>Not locked yet.</b> Results stay hidden until you lock your targets.</div></div>`;
+    ? `<div class="status locked"><span class="ic">🔒</span><div style="flex:1"><b data-info="lock">Targets locked</b><br>${esc(S.lockedAt)}</div><button class="btn sm plain" id="btnUnlock">Change</button></div>`
+    : `<div class="status open"><span class="ic">🔓</span><div><b data-info="lock">Not locked yet.</b> Results stay hidden until you lock your targets.</div></div>`;
 }
 function updateWeightLabels(){ const n=normWeights(); ["roi","cpa","trend"].forEach(k=>{ const e=$("#w-"+k); if(e) e.textContent=Math.round(n[k]*100)+"%"; }); }
 
@@ -887,7 +973,7 @@ function renderData(){
       <input class="namein" value="${esc(c.name)}" data-ci="${i}" data-cf="name" aria-label="Channel name">
       <button class="btn sm plain" data-del="${i}" title="Remove channel">🗑</button>
     </div>
-    <div class="month head"><span></span><span>Spent</span><span>Sales</span><span>Revenue</span></div>
+    <div class="month head"><span></span><span><span data-info="spent">Spent</span></span><span><span data-info="sales">Sales</span></span><span><span data-info="revenue">Revenue</span></span></div>
     ${c.m.map((row,mi)=>`<div class="month"><span class="m">${MONTHS[mi]}</span>
       <div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" value="${row[0]}" data-ci="${i}" data-mi="${mi}" data-vi="0"></div>
       <div class="inwrap"><input type="number" inputmode="numeric" min="0" value="${row[1]}" data-ci="${i}" data-mi="${mi}" data-vi="1"></div>
@@ -903,7 +989,7 @@ function updatePills(){
   const el=$("#pills"); if(!el) return;
   const a=analyse(S.channels[S.ch]);
   if(!S.locked){ el.innerHTML='<span class="pill unc">🔒 Results show after you lock your targets</span>'; return; }
-  el.innerHTML = `${a.evidence==="risk"?'<span class="pill risk">Enough data: measurable risk</span>':'<span class="pill unc">Not enough data: uncertainty</span>'}
+  el.innerHTML = `${a.evidence==="risk"?'<span class="pill risk"><span data-info="riskunc">Enough data: measurable risk</span></span>':'<span class="pill unc"><span data-info="riskunc">Not enough data: uncertainty</span></span>'}
     <span class="pill ${a.roi!==null&&a.roi>=S.minROI?"ok":"bad"}">Return ${pct(a.roi)}</span>
     <span class="pill ${a.cpa!==null&&a.cpa<=S.maxCPA?"ok":"bad"}">Cost/sale ${eur2(a.cpa)}</span>`;
   // refresh tab dots
@@ -925,9 +1011,9 @@ function renderBias(){
   q._seen=true;
   const n=S.channels.length;
   $("#bias").innerHTML = `<div class="card"><h3 style="margin-bottom:10px">${esc(c.name)} <span class="hint" style="font-weight:500;font-size:13px">· ${i+1} of ${n}</span></h3>
-      <div class="q"><div class="ql">Would we start this channel today?</div>${segHTML(i,"today",TODAY,q.today)}</div>
-      <div class="q"><div class="ql">Why do we pay for it now?</div>${segHTML(i,"reason",REASONS,q.reason)}</div>
-      <div class="q" style="margin-bottom:4px"><div class="ql">Our gut feeling</div>${segHTML(i,"instinct",INSTINCTS,q.instinct)}</div>
+      <div class="q"><div class="ql"><span data-info="q-today">Would we start this channel today?</span></div>${segHTML(i,"today",TODAY,q.today)}</div>
+      <div class="q"><div class="ql"><span data-info="q-reason">Why do we pay for it now?</span></div>${segHTML(i,"reason",REASONS,q.reason)}</div>
+      <div class="q" style="margin-bottom:4px"><div class="ql"><span data-info="q-instinct">Our gut feeling</span></div>${segHTML(i,"instinct",INSTINCTS,q.instinct)}</div>
       <div id="flags-${i}">${flagsHTML(i)}</div>
       ${n>1?`<div style="display:flex;justify-content:space-between;margin-top:12px">
         <button class="btn sm plain" data-bch="${(i-1+n)%n}">← Previous</button>
@@ -945,7 +1031,7 @@ function renderVerdicts(){
   const cap=(+S.budget||0)*(+S.testCap||0)/100;
   $("#verdicts").innerHTML = `
     <div class="sumrow"><div class="sum STOP"><div class="n">${cnt.STOP}</div><span>STOP</span></div><div class="sum KEEP"><div class="n">${cnt.KEEP}</div><span>KEEP</span></div><div class="sum TEST"><div class="n">${cnt.TEST}</div><span>TEST</span></div></div>
-    <div class="banner">💡 You can free up <b>${eur(freed)} a month</b> from channels that don't work${warn?` · <b style="color:var(--stop)">${warn} bias warning${warn>1?"s":""}</b>`:""}.</div>
+    <div class="banner"><span data-info="freed">💡</span> You can free up <b>${eur(freed)} a month</b> from channels that don't work${warn?` · <b style="color:var(--stop)">${warn} bias warning${warn>1?"s":""}</b>`:""}.</div>
     <div class="vlist">${A.map((a,i)=>{
       const flags=biasFlags(S.channels[i],a).filter(f=>f[0]!=="green");
       const short = a.verdict==="KEEP"?"Meets your targets":a.verdict==="STOP"?"Consistently below target":(a.evidence==="uncertainty"?"Not enough data yet":"Mixed results");
@@ -957,9 +1043,9 @@ function verdictDetail(i){
   const decDate=addDays(new Date(),7*(+S.testWeeks||6)).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
   const cap=(+S.budget||0)*(+S.testCap||0)/100;
   return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><h3 style="flex:1;margin:0">${esc(a.name)}</h3><span class="badge ${a.verdict}">${a.verdict}</span></div>
-    ${a.evidence==="risk"?`<div class="scorebar"><i style="width:${a.score}%"></i></div><div class="hint" style="margin:0 0 6px;font-size:12.5px">Score ${a.score}/100 (50 = exactly on target)</div>`:""}
+    ${a.evidence==="risk"?`<div class="scorebar"><i style="width:${a.score}%"></i></div><div class="hint" style="margin:0 0 6px;font-size:12.5px"><span data-info="score">Score ${a.score}/100</span> (50 = exactly on target)</div>`:""}
     <ul style="padding-left:18px;font-size:14.5px;margin:6px 0">${a.why.map(w=>`<li style="margin-bottom:5px">${w}</li>`).join("")}</ul>
-    ${a.verdict==="TEST"?`<div class="testplan">🧪 <b>Test plan:</b> max ${eur(Math.min(cap,a.lastSpend>0?a.lastSpend:cap))}/month for ${S.testWeeks} weeks. Decide on <b>${decDate}</b>. Success = return ≥ ${S.minROI}% and cost/sale ≤ €${S.maxCPA}.</div>`:""}
+    ${a.verdict==="TEST"?`<div class="testplan">🧪 <b data-info="testplan">Test plan:</b> max ${eur(Math.min(cap,a.lastSpend>0?a.lastSpend:cap))}/month for ${S.testWeeks} weeks. Decide on <b>${decDate}</b>. Success = return ≥ ${S.minROI}% and cost/sale ≤ €${S.maxCPA}.</div>`:""}
     ${flags.map(([t,m])=>`<div class="flag ${t}">${m}</div>`).join("")}
     <div class="ttag" style="margin-bottom:14px">📘 Theory: ${a.theory}</div>
     <button class="btn primary" id="shCancel">Got it</button>`;
@@ -971,7 +1057,7 @@ function renderSim(){
   if(!S.sim||S.sim.length!==S.channels.length) S.sim=suggestedSplit(analyseAll());
   const A=analyseAll(), B=+S.budget||0;
   $("#sim").innerHTML = `
-    <div class="btnrow"><button class="btn primary sm" id="btnSuggest">✨ Recommended split</button><button class="btn plain sm" id="btnCurrent">↺ Current split</button></div>
+    <div class="btnrow"><button class="btn primary sm" id="btnSuggest">✨ Recommended split</button><button class="btn plain sm" id="btnCurrent">↺ Current split</button><span class="infohost" data-info="split"></span></div>
     <div class="simcols"><div>
     <div id="allocMsg"></div>
     <div class="card" style="padding:4px 16px;margin-bottom:0">${A.map((a,i)=>`<div class="simrow">
@@ -993,9 +1079,9 @@ function updateSimOutputs(){
   const proi=tot>0?(pr-tot)/tot*100:null, croi=cb>0?(cr-cb)/cb*100:null;
   const d=(x,f)=>`<div class="d ${x>=0?"up":"down"}">${x>=0?"▲":"▼"} ${f(Math.abs(x))} vs now</div>`;
   $("#compare").innerHTML = `
-    <div class="kpi"><div class="l">Sales/mo</div><div class="v">${Math.round(pc)}</div>${d(pc-cc,v=>Math.round(v))}</div>
+    <div class="kpi"><div class="l"><span data-info="estimate">Sales/mo</span></div><div class="v">${Math.round(pc)}</div>${d(pc-cc,v=>Math.round(v))}</div>
     <div class="kpi"><div class="l">Revenue/mo</div><div class="v">${eur(pr)}</div>${d(pr-cr,eur)}</div>
-    <div class="kpi"><div class="l">Return</div><div class="v">${pct(proi)}</div>${proi!==null&&croi!==null?d(proi-croi,v=>Math.round(v)+" pts"):""}</div>`;
+    <div class="kpi"><div class="l"><span data-info="minROI">Return</span></div><div class="v">${pct(proi)}</div>${proi!==null&&croi!==null?d(proi-croi,v=>Math.round(v)+" pts"):""}</div>`;
 }
 
 
@@ -1054,7 +1140,7 @@ function renderPlan(){
       <div style="text-align:right;font-size:13px;color:var(--muted)">Made with MarketWise<br>${dd(now)} ${now.getFullYear()}</div></div>
     <div class="ptabs">${[["o","Overview",""],["a","Actions","mob"],["w","Weeks",""],["r","Rules",""]].map(([k,l,c])=>`<button class="ptab ${c} ${S.ptab===k?"on":""}" data-pt="${k}">${l}</button>`).join("")}</div>
     <div class="ppane ${S.ptab==="o"?"on":""}" data-pp="o">
-    <h4>🎯 Goals for the month</h4>
+    <h4><span data-info="goals">🎯 Goals for the month</span></h4>
     <div class="goalgrid">
       <div class="goal"><div class="l">Budget</div><div class="v">${eur(B)}</div></div>
       <div class="goal"><div class="l">Expected sales*</div><div class="v">≈ ${Math.round(conv)}</div></div>
@@ -1062,7 +1148,7 @@ function renderPlan(){
       <div class="goal"><div class="l">Expected return*</div><div class="v">${pct(roi)}</div></div>
     </div>
     <p class="pmline" style="font-size:13.5px;margin:10px 0 0">Every channel must hit the pass mark: <b>return ≥ ${S.minROI}%</b> and <b>cost per sale ≤ €${S.maxCPA}</b>.</p>
-    <h4>💶 Budget by channel</h4>
+    <h4><span data-info="pbudget">💶 Budget by channel</span></h4>
     <table class="pt"><tr><th>Channel</th><th>Decision</th><th class="hm" style="text-align:right">Now</th><th style="text-align:right">${m0.toLocaleDateString("en-GB",{month:"short"})}</th><th class="hm">What to do</th></tr>
       ${A.map((a,i)=>`<tr><td><b>${esc(a.name)}</b></td><td><span class="badge sm ${a.verdict}">${a.verdict}</span></td><td class="n hm">${eur(cur[i])}</td><td class="n"><b>${eur(split[i]||0)}</b></td><td class="hm">${action(a,i)}</td></tr>`).join("")}
       <tr class="tot"><td>Total</td><td></td><td class="n hm">${eur(cur.reduce((x,y)=>x+y,0))}</td><td class="n">${eur(tot)}</td><td class="hm">${B-tot>0?eur(B-tot)+" kept in reserve":""}</td></tr></table>
@@ -1070,12 +1156,12 @@ function renderPlan(){
     <h4>✅ What to do</h4>
     ${A.map((a,i)=>`<div class="mact"><span class="badge sm ${a.verdict}">${a.verdict}</span> <b>${esc(a.name)}:</b> ${action(a,i)}</div>`).join("")}
     </div><div class="ppane ${S.ptab==="w"?"on":""}" data-pp="w">
-    <h4>📅 Week by week</h4>
+    <h4><span data-info="weeks">📅 Week by week</span></h4>
     <div class="wsel">${weeks.map((w,k)=>`<button class="${(S.wk||0)===k?"on":""}" data-wk="${k}">Week ${k+1}</button>`).join("")}</div>
     ${weeks.map(([t,items],k)=>`<div class="week ${(S.wk||0)===k?"on":""}" data-wkp="${k}"><div class="wk">Week ${k+1}<small>${dd(day(W[k][0]))} – ${dd(day(W[k][1]))} · ${t}</small></div><ul class="chk">${items.filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
     </div><div class="ppane ${S.ptab==="r"?"on":""}" data-pp="r">
-    ${reds.length?`<h4>⚠️ Watch out for</h4><ul class="rules">${reds.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
-    <h4>📏 Rules for the month</h4>
+    ${reds.length?`<h4><span data-info="watch">⚠️ Watch out for</span></h4><ul class="rules">${reds.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
+    <h4><span data-info="rules">📏 Rules for the month</span></h4>
     <ul class="rules">
       <li>The targets stay locked. Changing them mid-month means moving the goalposts.</li>
       <li>Decide on evidence, not habit: "we did it last year" is not a reason.</li>
@@ -1116,7 +1202,20 @@ function start(demo){
 
 document.addEventListener("click", e=>{
   const t=e.target;
+  const ib=t.closest(".info"); if(ib){ e.preventDefault(); e.stopPropagation(); showInfo(ib); return; }
+  if(t.closest("#infoClose")||(infoOpen&&!t.closest("#infoPop"))){ hideInfo(); if(t.closest("#infoClose")) return; }
   const g=t.closest("[data-go]"); if(g){ go(+g.dataset.go); return; }
+  if(t.closest("#btnAbout")){ sheet(`<div class="about">
+      <img src="logo.png" alt="" class="about-logo">
+      <h3>About MarketWise</h3>
+      <p class="about-lead">MarketWise helps businesses make smarter marketing budget decisions by analysing channel performance and showing where their money works best.</p>
+      <div class="about-rows">
+        <div><span class="badge STOP">STOP</span><span>Stop investing in underperforming channels.</span></div>
+        <div><span class="badge KEEP">KEEP</span><span>Continue investing in successful channels.</span></div>
+        <div><span class="badge TEST">TEST</span><span>Experiment with channels that need more data.</span></div>
+      </div>
+      <p class="about-tag">Smarter decisions. Better marketing.<br>Less wasted money.</p>
+      <button class="btn primary" id="shCancel">Got it</button></div>`); return; }
   if(t.closest("#btnStartDemo")){ start(true); return; }
   if(t.closest("#btnStartBlank")){ start(false); return; }
   if(t.closest("#btnHome")){ sheet(`<h3>Start over?</h3><p>Go back to the welcome screen. Your current numbers stay saved until you pick a new start.</p><button class="btn primary" id="shHome">Back to welcome</button><button class="btn plain" id="shCancel">Cancel</button>`); return; }
@@ -1156,7 +1255,10 @@ document.addEventListener("input", e=>{
   }
   if(t.dataset.si!==undefined){ S.sim[+t.dataset.si]=+t.value; updateSimOutputs(); save(); return; }
 });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSheet(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeSheet(); hideInfo(); } });
+main_scroll_hide();
+function main_scroll_hide(){ document.querySelector("main").addEventListener("scroll",hideInfo,{passive:true}); window.addEventListener("resize",hideInfo); }
+new MutationObserver(()=>decorateInfo()).observe(document.body,{childList:true,subtree:true});
 
 function download(){
   const A=analyseAll(), L=[];
@@ -1171,7 +1273,7 @@ function download(){
   addLog("Decision record downloaded."); renderRecord(); save();
 }
 
-setupTheory(); load(); renderNav(); renderScreen(S.step);
+setupTheory(); load(); renderNav(); renderScreen(S.step); decorateInfo();
 </script>
 </body>
 </html>
