@@ -986,9 +986,9 @@ function updateSimOutputs(){
   const proi=tot>0?(pr-tot)/tot*100:null, croi=cb>0?(cr-cb)/cb*100:null;
   const d=(x,f)=>`<div class="d ${x>=0?"up":"down"}">${x>=0?"▲":"▼"} ${f(Math.abs(x))} vs now</div>`;
   $("#compare").innerHTML = `
-    <div class="kpi"><div class="l">Sales / month</div><div class="v">${Math.round(pc)}</div>${d(pc-cc,v=>Math.round(v))}</div>
-    <div class="kpi"><div class="l">Revenue / month</div><div class="v">${eur(pr)}</div>${d(pr-cr,eur)}</div>
-    <div class="kpi"><div class="l">Return on spend</div><div class="v">${pct(proi)}</div>${proi!==null&&croi!==null?d(proi-croi,v=>Math.round(v)+" pts"):""}</div>`;
+    <div class="kpi"><div class="l">Sales/mo</div><div class="v">${Math.round(pc)}</div>${d(pc-cc,v=>Math.round(v))}</div>
+    <div class="kpi"><div class="l">Revenue/mo</div><div class="v">${eur(pr)}</div>${d(pr-cr,eur)}</div>
+    <div class="kpi"><div class="l">Return</div><div class="v">${pct(proi)}</div>${proi!==null&&croi!==null?d(proi-croi,v=>Math.round(v)+" pts"):""}</div>`;
 }
 
 
