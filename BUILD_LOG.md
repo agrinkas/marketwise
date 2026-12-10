@@ -18,6 +18,8 @@ Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
 | 09:45 | Redesign: welcome screen, one task per screen, progress bar, big bottom button, tap buttons instead of dropdowns, advanced settings hidden, theory in tap-to-open boxes, mobile layout | Same decision logic, easier to use |
 | 09:52 | Asked for a clear next-month plan in the last tab that can be downloaded | Turns the decision into action (planning → control) |
 | 09:58 | Added "Your plan" tab: monthly goals, budget per channel with actions, week-by-week checklist, stop-loss rule, review date, bias warnings, sign-off. Download as PDF | |
+| 10:38 | Added our own MarketWise logo (app bar, welcome screen, browser icon). Asked that every screen fits in one window | Less scrolling = easier to use |
+| 10:50 | Full-window app layout: fixed top bar and bottom button, two-column screens on laptop, gut check one channel at a time, result details in a pop-up, plan split into tabs (Overview / Week by week / Rules). PDF still prints the full plan | |
 | __:__ | Tested the live link on laptop and phone | |
 | __:__ | *(add each change you make here, with the time)* | |
 | __:__ | Final check: live link works, README link updated, commit **"Final version"** | Before 12:40 |
