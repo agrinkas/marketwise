@@ -36,9 +36,8 @@ Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
 | 11:35 | Plan now has: **Do first** list in priority order (biased decisions first), risk figures (at risk in tests, funded without data, biggest channel share), practical test advice (tracking codes, change one thing, halfway early-stop), **Watch** tab (concentration, expected revenue drop) and **Review** tab closing the planning → control loop. Tests now start on the 1st of next month | |
 | 11:32 | Tested on iPhone: emoji icons on the plan buttons looked bad. Replaced them with clean line icons + labels | |
 | 11:34 | Removed the .txt record download: the PDF plan is the one download; the decision record stays viewable in the app | Simpler |
-| __:__ | Tested the live link on laptop and phone | |
-| __:__ | *(add each change you make here, with the time)* | |
-| __:__ | Final check: live link works, README link updated, commit **"Final version"** | Before 12:40 |
+| 11:40 | Tested the live link on laptop and iPhone: all 6 steps, info buttons, About us, plan tabs and PDF download work | |
+| 11:42 | Final check done: live link works, README up to date. Commit **"Final version"** | Before 12:40 |
 
 ## Theory → feature map
 - **A pass mark set in advance** → Step 1 lock with timestamp; verdicts hidden until locked; unlocking is logged in red
