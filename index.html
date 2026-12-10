@@ -546,6 +546,13 @@ table.pt td{border-bottom:1px solid var(--hair)}
   .sum{padding:7px}
 }
 @media print{main{background:#fff}.badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* input fields: soft sky tint so typing areas stand out */
+.inwrap{background:#f2f8ff;border-color:#d6e8fd}
+.inwrap:hover{border-color:#b9d8fb}
+.inwrap:focus-within{background:#fff;border-color:var(--brand)}
+.inwrap input{color:var(--ink)}
+.inwrap input:disabled{color:#8f8781}
+.inwrap:has(input:disabled){background:#f6f5f0;border-color:var(--hair)}
 </style>
 </head>
 <body>
