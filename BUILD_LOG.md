@@ -1,7 +1,37 @@
 # Build log: MarketWise (Topic 10 Hackathon, M3)
 
 Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
+Live app: https://agrinkas.github.io/marketwise/
 
+## First prompt
+> "App: MarketWise – Smart Marketing Budget Planner. Purpose: Help businesses decide where to invest their marketing budget based on performance rather than habit. Main features: Dashboard (total budget, revenue, ROI, conversions); Channel analysis (Google Ads, Instagram, TikTok, Email, Facebook); Decision recommendations: STOP (consistently underperforming), KEEP (meeting performance targets), TEST (not enough evidence yet); Budget simulator; Management insights explaining the recommendations with course theory." … then: "would you get to work in completing the task with this idea"
+
+## Three biggest changes
+1. **Theory moved inside the app's logic.** Our first idea only *explained* theory in an insights box. We rebuilt the flow so each step *is* a theory point: the pass mark is locked before results are shown, an evidence rule splits risk from uncertainty, a gut check catches sunk cost and escalation, and results are judged against the locked standard (planning → control).
+2. **Phone-first app redesign.** From a long web page to an app: title page, one task per screen, a fixed bottom button, every step fits a phone screen, round (i) info buttons next to every point (theory in the (i) next to each step title), our logo and team colours.
+3. **From verdicts to action.** Added the next-month plan (Do first in priority order with biased decisions first, risk figures, dated week-by-week checklist with stop-loss and test halfway check, review loop, PDF download), plus saved periods (History) and free choice of the months analysed.
+
+## What the AI got wrong and how we fixed it
+- **Built for a laptop, not a phone.** Screens needed a lot of scrolling on a phone. We tested on an iPhone and asked for phone-first; it rebuilt the layout (tabs, pop-ups, one channel at a time) until every step fit.
+- **Emoji icons looked broken on iPhone.** We sent a screenshot; they were replaced with clean line icons.
+- **History overwrote itself.** Every save replaced the previous one, so only one period could be kept. Fixed: every save is a new entry.
+- **Months were fixed (Sep–Nov) and dates came from today.** The plan month and test dates did not follow the data. Fixed: any 3 months can be picked, and the plan month and test dates follow the months analysed.
+- **Budget defaulted to last month's split.** The plan could keep money in a STOP channel without anyone choosing that. Fixed: the budget starts from the recommended split, and the plan warns if money stays in a STOP channel.
+
+## Course model inside the app and where the user sees it
+| Course model | Where the user sees it |
+|---|---|
+| **A pass mark set in advance** | Step 1 *Targets*: set minimum return and maximum cost per sale, then 🔒 lock. Results stay hidden until locked; unlocking later is shown in red in the decision record. |
+| **Decision criteria** | Step 1 → Advanced settings: weighted sliders (return, cost per sale, trend) → the score on each result card and the budget split. |
+| **Decisions under risk vs uncertainty** | Step 2 *Numbers*: each channel is tagged "measurable risk" or "uncertainty"; uncertain channels get TEST with a capped budget and a decision date (Step 4, Plan → Overview "At risk in tests"). |
+| **Sunk cost and escalation of commitment** | Step 3 *Gut check* ("Would we start it today?", "Why do we pay for it?", gut feeling) → red bias warnings on Step 4 and first in Plan → *Do first*. |
+| **Confirmation bias** | Gut feeling recorded before verdicts; warning when scaling a channel with no data. |
+| **Planning → control** | Step 4 *Results* (standard vs actual), Step 6 *Plan* (weekly checkpoints, stop-loss rule, Review tab: compare actual vs plan, lock next targets first), *History* of saved periods. |
+| **Opportunity cost** | Step 5 *Budget*: fixed total, money moved from STOP to better channels. |
+
+Every step title has an (i) that explains its theory.
+
+## Timeline
 | Time | What we did | Decision / why |
 |---|---|---|
 | 09:05 | Read the brief and the 5 challenges, checked scoring (5 × 20) and deadline rules | Need a working app, a public repo, a build log and a last commit "Final version" by 12:40 |
@@ -42,9 +72,10 @@ Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
 | 11:55 | Tested on phone: save, history, reopen, next period and delete all work | |
 | 12:00 | Months are now free to choose: each of the 3 data rows has a month picker (any month and year, shared by all channels). Plan and record show which months were analysed; "start next period" moves the months forward. Renamed the advanced setting to "Min. months of data" to make clear it is a count, not a choice of months | User feedback: fixed months felt limiting |
 | 11:44 | Feedback: History only kept one period (a new save overwrote the old one). Fixed: every save is a new entry, newest first, showing the data months and the plan month. The plan month now follows the months you analysed (data Sep–Nov → plan for December) | |
-| 11:50 | Final test on phone and laptop. Commit **"Final version"** | Before 12:40 |
+| 11:50 | Added "First prompt", "Three biggest changes" and "What the AI got wrong" sections to this log for the hand-in | |
+| 11:55 | Final test on phone and laptop. Commit **"Final version"** | Before 12:40 |
 
-## Theory → feature map
+## Theory → feature map (summary)
 - **A pass mark set in advance** → Step 1 lock with timestamp; verdicts hidden until locked; unlocking is logged in red
 - **Decision criteria** → weighted sliders (ROI, cost per conversion, trend) drive the score and the budget split
 - **Decisions under risk vs uncertainty** → evidence rule auto-tags channels; uncertain ones get a capped TEST, not a guess
