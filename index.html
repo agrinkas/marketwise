@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#90c6ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>MarketWise – Where should the marketing money go?</title>
@@ -357,6 +360,70 @@ table.pt tr.tot td{font-weight:800;border-bottom:none}
   .month .inwrap input{padding:11px 8px}
   .month.head span:not(:first-child)::after{content:""}
 }
+
+/* ===== Team theme: matches the TEAM PI Market Wise style ===== */
+:root{
+  --brand:#792425;--brand-dark:#5e1b1c;--sky:#90c6ff;--sky-tint:#e6f2ff;--cream:#fffeef;
+  --ink:#231b1b;--muted:#5f5652;--line:#e9e5d3;--rule-strong:#d3cdb6;
+  --accent:#792425;--accent-2:#792425;--accent-soft:#e6f2ff;
+  --keep:#1e7a46;--keep-soft:#e4f2e8;--test:#b7791f;--test-soft:#fbf0dc;--stop:#e0352b;--stop-soft:#fde8e6;
+  --r:6px;--shadow:none;
+}
+body{font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff;font-variant-numeric:tabular-nums}
+.appbar{background:var(--sky);border-bottom:1px solid #000;backdrop-filter:none;-webkit-backdrop-filter:none}
+.appbar h1{color:var(--brand);font-weight:700}
+.appbar .sub{color:var(--ink)}
+.logo{border:2px solid #000;border-radius:9px}
+.hero .big{border:3px solid #000;border-radius:18px;box-shadow:none}
+.iconbtn{color:var(--ink)}.iconbtn:hover{background:rgba(255,255,255,.5)}
+.progress .bar{background:rgba(255,255,255,.6)}
+.progress .bar i{background:var(--brand)}
+.progress .lbl{color:var(--ink)}
+.progress .cur .lbl{color:var(--brand)}
+.title,.hero h2{color:var(--brand);font-weight:700;letter-spacing:-.01em}
+.card,.plan,.vcard,.kpi{border:1px solid var(--line);box-shadow:none;border-radius:6px}
+.how .card{border-color:var(--line)}
+.how .n{background:var(--brand);color:var(--cream)}
+.btn{border-radius:4px;font-weight:600;border:1px solid transparent}
+.btn.primary{background:var(--brand);color:var(--cream);border-color:var(--brand)}
+.btn.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.plain{background:#fff;color:var(--brand);border-color:var(--rule-strong)}
+.btn.plain:hover{border-color:var(--brand)}
+.btn.soft{background:#fff;color:var(--brand);border-color:var(--brand)}
+.btn.danger{background:var(--stop);border-color:var(--stop)}
+.bottombar{background:#fff;border-top:1px solid #000;backdrop-filter:none;-webkit-backdrop-filter:none}
+.inwrap{background:#fff;border:1px solid var(--line);border-radius:4px}
+.inwrap:focus-within{border-color:var(--brand)}
+.chtab{border-radius:4px;border-color:var(--rule-strong)}
+.chtab.on{background:var(--brand);border-color:var(--brand);color:var(--cream)}
+.chtab.add{color:var(--brand)}
+.seg button{border-radius:4px;background:#fff;border:1px solid var(--line)}
+.seg button.on{background:var(--sky-tint);color:var(--brand);border-color:var(--brand)}
+.theorybtn{background:var(--sky-tint);color:var(--brand);border-radius:4px;border:1px solid var(--sky)}
+details.adv summary,.ttag{color:var(--brand)}
+.wrow b{color:var(--brand)}
+input[type=range]{accent-color:var(--brand)}
+.scorebar i{background:var(--brand)}
+.banner{background:var(--brand);color:var(--cream);border-radius:6px}
+.banner b{color:#fff}
+.sum{border-radius:6px;border-bottom:3px solid currentColor}
+.badge{border-radius:4px}
+.flag,.alloc,.status,.testplan{border-radius:4px}
+.ptab{border-radius:4px;border-color:var(--rule-strong)}
+.ptab.on{background:var(--brand);border-color:var(--brand);color:var(--cream)}
+.wsel button{border-radius:4px}
+.wsel button.on{background:var(--brand);color:var(--cream)}
+.plan-head{border-bottom:2px solid var(--brand)}
+.plan-head h2{color:var(--brand)}
+.plan h4{color:var(--brand)}
+.goal{border-radius:4px;background:var(--sky-tint)}
+table.pt th{border-bottom:1px solid var(--ink)}
+.toast{background:var(--brand);color:var(--cream);border-radius:4px}
+.sheet{border-radius:8px 8px 0 0;border-top:3px solid var(--brand)}
+.sheet h3{color:var(--brand)}
+@media (min-width:700px){.sheet{border-radius:8px;border:1px solid #000;border-top:3px solid var(--brand)}}
+.log li{border-radius:4px}
+.gate .ic{filter:none}
 </style>
 </head>
 <body>
