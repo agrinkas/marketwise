@@ -25,6 +25,8 @@ MarketWise is a phone-first web app that walks a marketing team through six shor
 | **5. Budget** | Moves the fixed budget between channels (or taps *Recommended split*) and sees projected sales, revenue and return. Assumptions are stated. | **Opportunity cost** · stated assumptions |
 | **6. Plan** | Gets a ready plan for next month in 5 tabs: **Do first** (priority actions, biased decisions first), **Overview** (goals, risk figures: at risk in tests, funded without data, biggest channel share; budget per channel with actions), **Weeks** (dated checklist with stop-loss rule and test halfway check), **Watch** (risks and bias warnings) and **Review** (compare actual vs plan, lock next targets first). **Download as PDF.** Full decision record (audit trail) also available. | **Planning → control** |
 
+**Saved periods:** tap **Save** on the plan to store the analysed period in the browser. **History** (also on the title page) lists all saved periods with their decisions; open one again, delete it, or start the next period from it with the same targets.
+
 Every field and point has a small round **(i)** button that explains what it is and why it matters. The **(i)** next to each step title holds the course theory for that step.
 
 ## Decision rules

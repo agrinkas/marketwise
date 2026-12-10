@@ -37,7 +37,9 @@ Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
 | 11:32 | Tested on iPhone: emoji icons on the plan buttons looked bad. Replaced them with clean line icons + labels | |
 | 11:34 | Removed the .txt record download: the PDF plan is the one download; the decision record stays viewable in the app | Simpler |
 | 11:40 | Tested the live link on laptop and iPhone: all 6 steps, info buttons, About us, plan tabs and PDF download work | |
-| 11:42 | Final check done: live link works, README up to date. Commit **"Final version"** | Before 12:40 |
+| 11:42 | First "Final version" commit | |
+| 11:45 | Added **saved periods**: "Save" stores the analysed period in the browser; "History" (also on the title page) lists every period with its STOP/KEEP/TEST counts, expected return and budget per channel; open it again, delete it, or **start the next period from it** (same targets, stopped channels removed, oldest month dropped) | Lets a team track decisions over time: planning → control across periods |
+| 11:55 | Tested on phone: save, history, reopen, next period and delete all work. Commit **"Final version"** | Before 12:40 |
 
 ## Theory → feature map
 - **A pass mark set in advance** → Step 1 lock with timestamp; verdicts hidden until locked; unlocking is logged in red

@@ -606,6 +606,21 @@ table.pt td{border-bottom:1px solid var(--hair)}
 @media print{.signoff{display:grid!important}.plan .fnote{display:block!important}}
 .icb{display:inline-flex;align-items:center;gap:6px;color:var(--brand)!important;font-size:13px;padding:7px 11px!important}
 .icb svg{flex:none}
+/* history */
+.w-hist{margin-top:6px;color:var(--brand);text-decoration-color:var(--brand)}
+.hlist{display:grid;gap:8px;text-align:left}
+.hitem{border:1px solid var(--hair);border-radius:10px;padding:10px 12px}
+.htop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.htop b{display:block;color:var(--brand);font-size:15.5px}
+.htop span{font-size:12.5px;color:var(--muted)}
+.hcnt{display:flex;gap:4px;flex:none}
+.hmeta{font-size:12px;color:var(--muted);margin-top:4px}
+.hdec{font-size:12.5px;margin-top:6px;line-height:1.5}
+.hdec b{font-size:10.5px;letter-spacing:.08em}.hdec b.STOP{color:var(--stop)}.hdec b.KEEP{color:var(--keep)}.hdec b.TEST{color:var(--test)}
+.hbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hbtns .btn{width:auto!important;margin:0!important}
+.hdel.danger{background:var(--stop)!important;color:#fff!important;border-color:var(--stop)!important}
+@media (max-width:640px){.icb span{display:none}.icb{padding:8px 10px!important}}
 </style>
 </head>
 <body>
@@ -629,6 +644,7 @@ table.pt td{border-bottom:1px solid var(--hair)}
       <div class="w-vs"><span><i class="STOP"></i>Stop</span><span><i class="KEEP"></i>Keep</span><span><i class="TEST"></i>Test</span></div>
       <button class="btn primary w-cta" id="btnStartBlank">Start →</button>
       <button class="w-link" id="btnStartDemo">or try the demo version</button>
+      <button class="w-link w-hist" id="btnHistory2" hidden></button>
     </div>
     <div class="w-foot">Topic 10 Hackathon · M3 · TEAM PI</div>
   </section>
@@ -707,7 +723,7 @@ table.pt td{border-bottom:1px solid var(--hair)}
 
   <!-- 6 RECORD -->
   <section class="screen" data-s="6">
-    <div class="btnrow" style="margin-bottom:10px;align-items:center"><div class="plantitle" style="flex:1;font-weight:800;font-size:18px">Next month's plan</div><button class="btn plain sm icb" id="btnAudit" title="Decision record" aria-label="Decision record"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6M9 18h3"/></svg><span>Record</span></button></div>
+    <div class="btnrow" style="margin-bottom:10px;align-items:center"><div class="plantitle" style="flex:1;font-weight:800;font-size:18px">Next month's plan</div><button class="btn plain sm icb" id="btnSave" title="Save this period"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><path d="M8 21v-7h8v7"/></svg><span>Save</span></button><button class="btn plain sm icb" id="btnHistory" title="Saved periods"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg><span>History</span></button><button class="btn plain sm icb" id="btnAudit" title="Decision record" aria-label="Decision record"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6M9 18h3"/></svg><span>Record</span></button></div>
     <div id="plan"></div>
     <details class="theory" style="margin-bottom:14px"><summary>📘 Theory: planning → control</summary>
       <p>A plan turns the decision into action: clear goals (the pass mark), who does what and when, and fixed checkpoints where actual results are compared with the targets. The review date closes the loop so next month's budget is again decided on evidence.</p></details>
@@ -730,6 +746,7 @@ const REASONS = {results:"Good results",lastyear:"We did it last year",invested:
 const INSTINCTS = {keep:"Keep",increase:"Spend more",test:"Test",stop:"Stop"};
 const TODAY = {yes:"Yes",no:"No",unsure:"Not sure"};
 const STORE_KEY = "marketwise-v2";
+const HIST_KEY = "marketwise-history";
 const DEMO = {
   company:"Pupa & Co. cafés (Vilnius)",
   budget:5000, minROI:100, maxCPA:25, minMonths:3, minConv:40, testCap:10, testWeeks:6,
@@ -879,7 +896,7 @@ function closeSheet(){ $("#sheet").classList.remove("show"); }
 const STEPS = [[1,"Targets"],[2,"Numbers"],[3,"Gut check"],[4,"Results"],[5,"Budget"],[6,"Plan"]];
 const NEXT_LABEL = {1:null,2:"Continue to gut check →",3:"Show my results →",4:"Plan my budget →",5:"Make my plan →",6:"⬇ Download plan (PDF)"};
 
-function go(n){ S.step=n; renderNav(); renderScreen(n); save(); window.scrollTo({top:0,behavior:"smooth"}); }
+function go(n){ if(n===0) setTimeout(renderHistLink,0); S.step=n; renderNav(); renderScreen(n); save(); window.scrollTo({top:0,behavior:"smooth"}); }
 
 function renderNav(){
   const st=S.step;
@@ -1006,7 +1023,7 @@ function renderData(){
       <button class="btn sm plain" data-del="${i}" title="Remove channel">🗑</button>
     </div>
     <div class="month head"><span></span><span><span data-info="spent">Spent</span></span><span><span data-info="sales">Sales</span></span><span><span data-info="revenue">Revenue</span></span></div>
-    ${c.m.map((row,mi)=>`<div class="month"><span class="m">${MONTHS[mi]}</span>
+    ${c.m.map((row,mi)=>`<div class="month"><span class="m">${(S.months||MONTHS)[mi]}</span>
       <div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" value="${row[0]}" data-ci="${i}" data-mi="${mi}" data-vi="0"></div>
       <div class="inwrap"><input type="number" inputmode="numeric" min="0" value="${row[1]}" data-ci="${i}" data-mi="${mi}" data-vi="1"></div>
       <div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" value="${row[2]}" data-ci="${i}" data-mi="${mi}" data-vi="2"></div></div>`).join("")}
@@ -1268,6 +1285,54 @@ function renderRecord(){
       <ul class="log">${S.log.slice().reverse().map(l=>`<li class="${l.type}"><time>${esc(l.t)}</time>${esc(l.msg)}</li>`).join("")}</ul></div>`;
 }
 
+
+/* ---------- saved periods (history) ---------- */
+function getHist(){ try{ return JSON.parse(localStorage.getItem(HIST_KEY)||"[]"); }catch(e){ return []; } }
+function setHist(h){ try{ localStorage.setItem(HIST_KEY,JSON.stringify(h)); return true; }catch(e){ return false; } }
+function planMonth(){ const d=new Date(); return new Date(d.getFullYear(),d.getMonth()+1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"}); }
+function savePeriod(){
+  if(!S.locked){ toast("Lock your targets first"); return; }
+  const A=analyseAll(), split=(S.sim&&S.sim.length===S.channels.length)?S.sim:suggestedSplit(A);
+  const P=project(A,split), tot=split.reduce((x,y)=>x+(+y||0),0), rev=P.reduce((x,p)=>x+p.rev,0);
+  const cnt={STOP:0,KEEP:0,TEST:0}; A.forEach(a=>cnt[a.verdict]++);
+  const snap=clone(S); snap.sim=split; snap.step=6;
+  const h=getHist();
+  const entry={id:Date.now(), savedAt:nowStr(), period:planMonth(), company:S.company, budget:+S.budget||0,
+    cnt, expRoi: tot>0?(rev-tot)/tot*100:null, expRev:rev,
+    decisions:A.map((a,i)=>({name:a.name,v:a.verdict,b:split[i]||0})), state:snap};
+  const same=h.findIndex(e=>e.period===entry.period && e.company===entry.company);
+  if(same>=0) h[same]=entry; else h.unshift(entry);
+  if(setHist(h)){ addLog(`Period saved: ${entry.period} (${S.company}).`,"ok"); save(); toast(same>=0?"Saved: this period was updated":"Saved to History"); }
+  else toast("Couldn't save: this browser blocks storage");
+  renderHistLink();
+}
+function histHTML(){
+  const h=getHist();
+  if(!h.length) return `<h3>Saved periods</h3><p>Nothing saved yet. Finish an analysis and tap <b>Save</b> on the plan.</p><button class="btn primary" id="shCancel">OK</button>`;
+  return `<h3>Saved periods</h3><p>Every analysed period, saved in this browser. Open one to see its results and plan again.</p>
+    <div class="hlist">${h.map(e=>`<div class="hitem">
+      <div class="htop"><div><b>${esc(e.period)}</b><span>${esc(e.company)} · ${eur(e.budget)}/month</span></div>
+      <div class="hcnt"><span class="badge sm STOP">${e.cnt.STOP}</span><span class="badge sm KEEP">${e.cnt.KEEP}</span><span class="badge sm TEST">${e.cnt.TEST}</span></div></div>
+      <div class="hmeta">Expected return ${pct(e.expRoi)} · saved ${esc(e.savedAt)}</div>
+      <div class="hdec">${e.decisions.map(d=>`${esc(d.name)} <b class="${d.v}">${d.v}</b> ${eur(d.b)}`).join(" · ")}</div>
+      <div class="hbtns"><button class="btn primary sm" data-hopen="${e.id}">Open</button><button class="btn plain sm" data-hnext="${e.id}">Start next period from this</button><button class="btn plain sm hdel" data-hdel="${e.id}">Delete</button></div>
+    </div>`).join("")}</div>
+    <button class="btn plain" id="shCancel" style="margin-top:10px">Close</button>`;
+}
+function renderHistLink(){ const b=$("#btnHistory2"); if(!b) return; const n=getHist().length; b.hidden=!n; b.textContent=`Saved periods (${n})`; }
+function openPeriod(id){ const e=getHist().find(x=>x.id===id); if(!e) return; S=clone(e.state); addLog(`Opened saved period: ${e.period}.`); closeSheet(); go(6); toast("Opened "+e.period); }
+function nextPeriod(id){
+  const e=getHist().find(x=>x.id===id); if(!e) return;
+  const old=e.state; S=clone(DEMO); S.log=[];
+  ["company","budget","minROI","maxCPA","minMonths","minConv","testCap","testWeeks"].forEach(k=>S[k]=old[k]); S.weights=clone(old.weights);
+  // shift the 3 months: keep the last 2, open a new empty month
+  const ml=old.months||MONTHS, nx=new Date(2000,["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(ml[2])+1,1).toLocaleDateString("en-GB",{month:"short"}).slice(0,3);
+  S.months=[ml[1],ml[2],nx];
+  S.channels=old.channels.filter((c,i)=>!(e.decisions[i]&&e.decisions[i].v==="STOP"&&!e.decisions[i].b)).map(c=>({name:c.name,m:[c.m[1],c.m[2],[0,0,0]],q:{today:"unsure",reason:"unsure",instinct:"keep"}}));
+  addLog(`New period started from ${e.period}: same targets, stopped channels removed, oldest month dropped.`);
+  closeSheet(); go(1); toast("Same targets as "+e.period+". Lock them, then add the new month");
+}
+
 /* ---------- actions ---------- */
 function lockTargets(){
   S.locked=true; S.lockedAt=nowStr(); const n=normWeights();
@@ -1286,6 +1351,11 @@ document.addEventListener("click", e=>{
   const ib=t.closest(".info"); if(ib){ e.preventDefault(); e.stopPropagation(); showInfo(ib); return; }
   if(t.closest("#infoClose")||(infoOpen&&!t.closest("#infoPop"))){ hideInfo(); if(t.closest("#infoClose")) return; }
   const g=t.closest("[data-go]"); if(g){ go(+g.dataset.go); return; }
+  if(t.closest("#btnSave")){ savePeriod(); return; }
+  if(t.closest("#btnHistory")||t.closest("#btnHistory2")){ sheet(histHTML()); return; }
+  const ho=t.closest("[data-hopen]"); if(ho){ openPeriod(+ho.dataset.hopen); return; }
+  const hn=t.closest("[data-hnext]"); if(hn){ nextPeriod(+hn.dataset.hnext); return; }
+  const hd=t.closest("[data-hdel]"); if(hd){ if(hd.dataset.sure){ setHist(getHist().filter(x=>x.id!==+hd.dataset.hdel)); renderHistLink(); sheet(histHTML()); toast("Deleted"); } else { hd.dataset.sure="1"; hd.textContent="Tap again to delete"; hd.classList.add("danger"); } return; }
   if(t.closest("#btnAbout")){ sheet(`<div class="about">
       <img src="logo.png" alt="" class="about-logo">
       <h3>About MarketWise</h3>
@@ -1353,7 +1423,7 @@ function download(){
   addLog("Decision record downloaded."); renderRecord(); save();
 }
 
-setupTheory(); load(); renderNav(); renderScreen(S.step); decorateInfo();
+setupTheory(); load(); renderNav(); renderScreen(S.step); decorateInfo(); renderHistLink();
 </script>
 </body>
 </html>
