@@ -227,7 +227,10 @@ table.pt tr.tot td{font-weight:800;border-bottom:none}
   main{padding:0;max-width:none}
   .screen[data-s="6"]{display:block!important;animation:none}
   .plan{box-shadow:none;padding:0}
-  .ptabs{display:none!important}
+  .ptabs,.wsel,.mobonly,.mobonly-pane{display:none!important}
+  .week{display:grid!important}
+  .week .wk{display:block!important}
+  .hm{display:table-cell!important}
   .ppane{display:block!important}
   .plan .ppane h4:first-child{margin-top:16px}
   html,body{height:auto;overflow:visible;display:block}
@@ -251,6 +254,86 @@ table.pt tr.tot td{font-weight:800;border-bottom:none}
 .ppane{display:none}.ppane.on{display:block}
 .plan .ppane h4:first-child{margin-top:0}
 @media (max-width:760px){.cols,.simcols,.vlist{grid-template-columns:1fr}}
+.titlerow{display:flex;align-items:center;gap:10px}
+.titlerow .title{flex:1}
+.theorybtn{flex:none;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13.5px;padding:7px 12px;border-radius:999px}
+.wsel{display:none;gap:6px;margin-bottom:6px}
+.wsel button{flex:1;padding:7px 4px;border-radius:10px;background:var(--bg);font-weight:700;font-size:13px}
+.wsel button.on{background:var(--ink);color:#fff}
+.mobonly,.ptab.mob{display:none}
+.mobonly-pane.on{display:none}
+.mact{font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){
+  .appbar-in{padding:8px 14px 6px}
+  .logo{width:32px;height:32px;border-radius:8px}
+  .appbar h1{font-size:16px}
+  .progress{padding:0 14px 8px;gap:4px}
+  .progress .lbl{display:none}
+  main{padding:10px 14px 10px}
+  .title{font-size:20px}
+  .intro{display:none}
+  .card{padding:12px 14px;margin-bottom:10px;border-radius:14px}
+  .field small{display:none}
+  .field{margin-bottom:8px}
+  .field label{font-size:13.5px;margin-bottom:4px}
+  .inwrap input{padding:9px 10px;font-size:16px}
+  .grid2.keep2{grid-template-columns:1fr 1fr}
+  .card .hint{margin-bottom:8px}
+  .status{padding:9px 12px;font-size:13px}.status .ic{font-size:18px}
+  .bottombar{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+  .bottombar .btn{padding:11px 16px;font-size:15.5px}
+  .hero{padding:0 4px}
+  .hero .big{width:64px;height:64px;border-radius:16px;margin-bottom:8px}
+  .hero h2{font-size:23px}
+  .hero p{font-size:14.5px;margin-bottom:10px}
+  .how{gap:6px;margin-bottom:12px}
+  .how .card{display:grid;grid-template-columns:30px 1fr;gap:0 10px;text-align:left;padding:9px 12px;align-items:center}
+  .how .n{grid-row:span 2;margin:0;width:30px;height:30px}
+  .how span{font-size:12.5px}
+  .chtabs{margin-bottom:8px}
+  .chtab{padding:7px 12px;font-size:13.5px}
+  .namein{font-size:18px}
+  .q{margin-bottom:9px}.q .ql{font-size:13.5px;margin-bottom:5px}
+  .seg{gap:5px}.seg button{padding:6px 9px;font-size:13px;border-radius:9px}
+  .flag{padding:7px 10px;font-size:13px;margin-top:6px}
+  .sumrow{gap:6px;margin-bottom:8px}.sum{padding:7px}.sum .n{font-size:21px}.sum span{font-size:11.5px}
+  .banner{padding:9px 12px;font-size:13.5px;margin-bottom:8px}
+  .vlist{gap:7px}
+  .vhead{padding:9px 12px;gap:10px}.vhead h3{font-size:15.5px}.vhead .meta{font-size:12px}
+  .badge{font-size:12px;padding:4px 9px}
+  .btnrow{margin-bottom:8px}
+  .simcols{display:flex;flex-direction:column-reverse;gap:8px}
+  .simcols .kpis{grid-template-columns:repeat(3,1fr);gap:6px}
+  .simcols .kpi{padding:8px 10px;border-radius:12px}
+  .simcols .kpi .l{font-size:11px}.simcols .kpi .v{font-size:16px}.simcols .kpi .d{font-size:11px}
+  .simcols .hint{display:none}
+  .alloc{padding:7px 12px;font-size:13px;margin-bottom:8px}
+  .simsub{display:none}
+  .simrow{padding:5px 0}
+  .plan{padding:12px 14px}
+  .plan-head{padding-bottom:6px;margin-bottom:8px}
+  .plan-head h2{font-size:17px}.plan-head>div:last-child{display:none}
+  .plan h4{font-size:13px;margin:10px 0 5px}
+  .goal{padding:6px 10px}.goal .v{font-size:15px}.goal .l{font-size:11px}
+  table.pt{font-size:13px}table.pt td{padding:5px 6px}table.pt th{padding:4px 6px}
+  .ptab.mob{display:inline-block}
+  .mobonly-pane.on{display:block}
+  .simcols>div{width:100%}
+  .btnrow{flex-wrap:nowrap}.btnrow .btn{flex:1;font-size:13px;padding:8px 8px}
+  [data-s="6"] .btnrow .btn{flex:none}
+  .hm{display:none}
+  .plan-head .co{display:none}
+  .pmline{display:none}
+  .wsel{display:flex}
+  .week{display:none;padding:4px 0}.week.on{display:grid}
+  .week .wk{display:none}
+  .week ul,.plan ul.rules{font-size:13.5px}
+  .ptab{padding:6px 11px;font-size:13px}
+  .ptabs{margin-bottom:6px}
+  .signoff{margin-top:12px}
+  .plan p{font-size:12.5px!important}
+  .theorybtn{font-size:12.5px;padding:6px 10px}
+}
 /* gate + toast + sheet */
 .gate{text-align:center;padding:30px 18px}
 .gate .ic{font-size:40px}
@@ -320,7 +403,7 @@ table.pt tr.tot td{font-weight:800;border-bottom:none}
     <div class="card">
       <h3>Pass mark</h3>
       <p class="hint">A channel must hit both to be kept.</p>
-      <div class="grid2">
+      <div class="grid2 keep2">
         <div class="field"><label>Return on spend at least</label><div class="inwrap"><input type="number" inputmode="numeric" step="5" data-k="minROI"><span class="suf">%</span></div><small>100% = every €1 brings back €2</small></div>
         <div class="field"><label>Cost per sale at most</label><div class="inwrap"><span>€</span><input type="number" inputmode="decimal" step="1" min="1" data-k="maxCPA"></div><small>How much you can pay to win one customer</small></div>
       </div>
@@ -381,7 +464,7 @@ table.pt tr.tot td{font-weight:800;border-bottom:none}
 
   <!-- 6 RECORD -->
   <section class="screen" data-s="6">
-    <div class="btnrow" style="margin-bottom:10px;align-items:center"><div style="flex:1;font-weight:800;font-size:18px">📄 Your plan for next month</div><button class="btn plain sm" id="btnAudit">📋 Decision record</button><button class="btn plain sm" id="btnRecord">⬇ Record (.txt)</button></div>
+    <div class="btnrow" style="margin-bottom:10px;align-items:center"><div class="plantitle" style="flex:1;font-weight:800;font-size:18px">📄 Next month's plan</div><button class="btn plain sm" id="btnAudit" title="Decision record">📋<span class="hm"> Record</span></button><button class="btn plain sm" id="btnRecord" title="Download record (.txt)">⬇<span class="hm"> .txt</span></button></div>
     <div id="plan"></div>
     <details class="theory" style="margin-bottom:14px"><summary>📘 Theory: planning → control</summary>
       <p>A plan turns the decision into action: clear goals (the pass mark), who does what and when, and fixed checkpoints where actual results are compared with the targets. The review date closes the loop so next month's budget is again decided on evidence.</p></details>
@@ -558,11 +641,22 @@ function renderNav(){
   $("#progress").style.display = st===0 ? "none" : "flex";
   $("#progress").innerHTML = STEPS.map(([n,l])=>`<button data-go="${n}" class="${n<st?"done":n===st?"cur":""}"><div class="bar"><i></i></div><span class="lbl">${(n>=4&&n<=5&&!S.locked)?"🔒 ":""}${l}</span></button>`).join("");
   $$(".screen").forEach(x=>x.classList.toggle("on", +x.dataset.s===st));
-  $("#barSub").textContent = st===0 ? "Smart marketing budget planner" : S.company;
+  $("#barSub").textContent = st===0 ? "Smart marketing budget planner" : `Step ${st} of 6 · ${STEPS[st-1][1]}`;
   const bb=$("#bottombar"); bb.classList.toggle("hide", st===0);
   const nx=$("#btnNext");
   if(st===1) nx.textContent = S.locked ? "Continue →" : "🔒 Lock targets & continue";
   else nx.textContent = NEXT_LABEL[st]||"Continue →";
+}
+function setupTheory(){
+  $$(".screen").forEach(sc=>{
+    const d=sc.querySelector("details.theory"); const t=sc.querySelector(".title"); if(!d) return;
+    const label=d.querySelector("summary").textContent.replace(/^📘\s*/,"");
+    const body=d.querySelector("p").innerHTML; d.remove();
+    const b=document.createElement("button"); b.className="theorybtn"; b.innerHTML="📘 Theory";
+    b.title=label; b.addEventListener("click",()=>sheet(`<h3>📘 ${label}</h3><div style="font-size:15px;margin-bottom:16px">${body}</div><button class="btn primary" id="shCancel">Got it</button>`));
+    if(t){ const row=document.createElement("div"); row.className="titlerow"; t.parentNode.insertBefore(row,t); row.appendChild(t); row.appendChild(b); }
+    else { const h=sc.querySelector(".plantitle"); if(h) h.after(b); }
+  });
 }
 function renderScreen(n){
   if(n===1) renderTargets();
@@ -683,10 +777,10 @@ function verdictDetail(i){
 /* step 5 */
 function renderSim(){
   if(!S.locked){ $("#sim").innerHTML=gate(); return; }
-  if(!S.sim||S.sim.length!==S.channels.length) S.sim=currentSplit();
+  if(!S.sim||S.sim.length!==S.channels.length) S.sim=suggestedSplit(analyseAll());
   const A=analyseAll(), B=+S.budget||0;
   $("#sim").innerHTML = `
-    <div class="btnrow"><button class="btn primary sm" id="btnSuggest">✨ Use recommended split</button><button class="btn plain sm" id="btnCurrent">↺ Back to current split</button></div>
+    <div class="btnrow"><button class="btn primary sm" id="btnSuggest">✨ Recommended split</button><button class="btn plain sm" id="btnCurrent">↺ Current split</button></div>
     <div class="simcols"><div>
     <div id="allocMsg"></div>
     <div class="card" style="padding:4px 16px;margin-bottom:0">${A.map((a,i)=>`<div class="simrow">
@@ -736,7 +830,7 @@ function renderPlan(){
   const list=a=>a.length?a.join(", "):"";
   function action(a,i){
     const b=split[i]||0, c=cur[i], d=b-c;
-    if(a.verdict==="STOP") return `Pause all campaigns by ${dd(day(3))}. Don't restart without new evidence.`;
+    if(a.verdict==="STOP") return b>0 ? `⚠️ Evidence says STOP, but ${eur(b)} is still planned. Risk of escalation of commitment: justify it or cut it.` : `Pause all campaigns by ${dd(day(3))}. Don't restart without new evidence.`;
     if(a.verdict==="TEST") return `Capped test: max ${eur(b)}/month. Decide on ${dd(decDate)}.`;
     if(d>0) return `Increase by ${eur(d)}: half in week 1, the rest in week 2 if cost/sale stays ≤ €${S.maxCPA}.`;
     if(d<0) return `Reduce by ${eur(-d)} to free money for better channels.`;
@@ -745,7 +839,7 @@ function renderPlan(){
   const reds=[]; S.channels.forEach((c,i)=>biasFlags(c,A[i]).filter(f=>f[0]==="red").forEach(f=>reds.push(`${c.name}: ${f[1].replace(/^⚠️\s*/,"")}`)));
   const weeks=[
     ["Set up", [
-      stops.length?`Pause ${list(stops)} and tell the agency or rep. Money already spent there is sunk.`:null,
+      stops.filter(n=>!(split[A.findIndex(a=>a.name===n)]>0)).length?`Pause ${list(stops.filter(n=>!(split[A.findIndex(a=>a.name===n)]>0)))} and tell the agency or rep. Money already spent there is sunk.`:null,
       ups.length?`Raise ${list(ups.map(x=>x.a.name))} by half of the planned increase.`:null,
       downs.length?`Lower ${list(downs.map(x=>x.a.name))} to the new budget.`:null,
       tests.length?`Launch the test${tests.length>1?"s":""} for ${list(tests.map(x=>x.a.name))} with a hard spending cap.`:null,
@@ -767,7 +861,7 @@ function renderPlan(){
   $("#plan").innerHTML = `<div class="plan">
     <div class="plan-head"><div><h2>Marketing plan · ${monthName}</h2><div class="co">${esc(S.company)}</div></div>
       <div style="text-align:right;font-size:13px;color:var(--muted)">Made with MarketWise<br>${dd(now)} ${now.getFullYear()}</div></div>
-    <div class="ptabs">${[["o","Overview"],["w","Week by week"],["r","Rules & sign-off"]].map(([k,l])=>`<button class="ptab ${S.ptab===k?"on":""}" data-pt="${k}">${l}</button>`).join("")}</div>
+    <div class="ptabs">${[["o","Overview",""],["a","Actions","mob"],["w","Weeks",""],["r","Rules",""]].map(([k,l,c])=>`<button class="ptab ${c} ${S.ptab===k?"on":""}" data-pt="${k}">${l}</button>`).join("")}</div>
     <div class="ppane ${S.ptab==="o"?"on":""}" data-pp="o">
     <h4>🎯 Goals for the month</h4>
     <div class="goalgrid">
@@ -776,14 +870,18 @@ function renderPlan(){
       <div class="goal"><div class="l">Expected revenue*</div><div class="v">≈ ${eur(rev)}</div></div>
       <div class="goal"><div class="l">Expected return*</div><div class="v">${pct(roi)}</div></div>
     </div>
-    <p style="font-size:13.5px;margin:10px 0 0">Every channel must hit the pass mark: <b>return ≥ ${S.minROI}%</b> and <b>cost per sale ≤ €${S.maxCPA}</b>.</p>
+    <p class="pmline" style="font-size:13.5px;margin:10px 0 0">Every channel must hit the pass mark: <b>return ≥ ${S.minROI}%</b> and <b>cost per sale ≤ €${S.maxCPA}</b>.</p>
     <h4>💶 Budget by channel</h4>
-    <table class="pt"><tr><th>Channel</th><th>Decision</th><th class="hm" style="text-align:right">Now</th><th style="text-align:right">${m0.toLocaleDateString("en-GB",{month:"short"})}</th><th>What to do</th></tr>
-      ${A.map((a,i)=>`<tr><td><b>${esc(a.name)}</b></td><td><span class="badge sm ${a.verdict}">${a.verdict}</span></td><td class="n hm">${eur(cur[i])}</td><td class="n"><b>${eur(split[i]||0)}</b></td><td>${action(a,i)}</td></tr>`).join("")}
-      <tr class="tot"><td>Total</td><td></td><td class="n hm">${eur(cur.reduce((x,y)=>x+y,0))}</td><td class="n">${eur(tot)}</td><td>${B-tot>0?eur(B-tot)+" kept in reserve":""}</td></tr></table>
+    <table class="pt"><tr><th>Channel</th><th>Decision</th><th class="hm" style="text-align:right">Now</th><th style="text-align:right">${m0.toLocaleDateString("en-GB",{month:"short"})}</th><th class="hm">What to do</th></tr>
+      ${A.map((a,i)=>`<tr><td><b>${esc(a.name)}</b></td><td><span class="badge sm ${a.verdict}">${a.verdict}</span></td><td class="n hm">${eur(cur[i])}</td><td class="n"><b>${eur(split[i]||0)}</b></td><td class="hm">${action(a,i)}</td></tr>`).join("")}
+      <tr class="tot"><td>Total</td><td></td><td class="n hm">${eur(cur.reduce((x,y)=>x+y,0))}</td><td class="n">${eur(tot)}</td><td class="hm">${B-tot>0?eur(B-tot)+" kept in reserve":""}</td></tr></table>
+    </div><div class="ppane mobonly-pane ${S.ptab==="a"?"on":""}" data-pp="a">
+    <h4>✅ What to do</h4>
+    ${A.map((a,i)=>`<div class="mact"><span class="badge sm ${a.verdict}">${a.verdict}</span> <b>${esc(a.name)}:</b> ${action(a,i)}</div>`).join("")}
     </div><div class="ppane ${S.ptab==="w"?"on":""}" data-pp="w">
     <h4>📅 Week by week</h4>
-    ${weeks.map(([t,items],k)=>`<div class="week"><div class="wk">Week ${k+1}<small>${dd(day(W[k][0]))} – ${dd(day(W[k][1]))} · ${t}</small></div><ul class="chk">${items.filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
+    <div class="wsel">${weeks.map((w,k)=>`<button class="${(S.wk||0)===k?"on":""}" data-wk="${k}">Week ${k+1}</button>`).join("")}</div>
+    ${weeks.map(([t,items],k)=>`<div class="week ${(S.wk||0)===k?"on":""}" data-wkp="${k}"><div class="wk">Week ${k+1}<small>${dd(day(W[k][0]))} – ${dd(day(W[k][1]))} · ${t}</small></div><ul class="chk">${items.filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
     </div><div class="ppane ${S.ptab==="r"?"on":""}" data-pp="r">
     ${reds.length?`<h4>⚠️ Watch out for</h4><ul class="rules">${reds.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
     <h4>📏 Rules for the month</h4>
@@ -843,6 +941,7 @@ document.addEventListener("click", e=>{
   if(t.closest("#shUnlock")){ S.locked=false; addLog("⚠️ Targets UNLOCKED after results were visible. Possible moving of goalposts (previous lock: "+S.lockedAt+").","warn"); closeSheet(); renderNav(); renderTargets(); save(); toast("Targets unlocked. This is logged."); return; }
   const bch=t.closest("[data-bch]"); if(bch){ S.bch=+bch.dataset.bch; renderBias(); save(); return; }
   const vd=t.closest("[data-vd]"); if(vd){ sheet(verdictDetail(+vd.dataset.vd)); return; }
+  const wk=t.closest("[data-wk]"); if(wk){ S.wk=+wk.dataset.wk; $$(".wsel button").forEach(b=>b.classList.toggle("on",b===wk)); $$(".week").forEach(x=>x.classList.toggle("on",+x.dataset.wkp===S.wk)); save(); return; }
   const pt=t.closest("[data-pt]"); if(pt){ S.ptab=pt.dataset.pt; $$(".ptab").forEach(b=>b.classList.toggle("on",b===pt)); $$(".ppane").forEach(x=>x.classList.toggle("on",x.dataset.pp===S.ptab)); save(); return; }
   if(t.closest("#btnAudit")){ renderRecord(); sheet($("#record").innerHTML+'<button class="btn primary" id="shCancel">Close</button>'); return; }
   const ch=t.closest("[data-ch]"); if(ch){ S.ch=+ch.dataset.ch; renderData(); save(); return; }
@@ -881,7 +980,7 @@ function download(){
   addLog("Decision record downloaded."); renderRecord(); save();
 }
 
-load(); renderNav(); renderScreen(S.step);
+setupTheory(); load(); renderNav(); renderScreen(S.step);
 </script>
 </body>
 </html>
