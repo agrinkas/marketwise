@@ -1,39 +1,45 @@
-# MarketWise: Evidence-Based Marketing Budget Planner
+# MarketWise
 
-**Topic 10 Hackathon · Challenge M3 "Where should the money go?"**
+**Put your marketing money where the evidence is.**
+
+Topic 10 Hackathon · Challenge **M3 "Where should the money go?"** · TEAM PI
 
 **Live app:** https://agrinkas.github.io/marketwise/
 
-## The problem
-The marketing budget doesn't grow, but the number of channels does. Managers keep paying for what they used last year, with no evidence that it still works.
+---
 
-**How might we help a marketing team decide, on evidence, which channels to stop, keep and test?**
+## The problem
+The marketing budget does not grow, but the number of channels does. Managers keep paying for what they used last year, without evidence that it still works.
+
+> How might we help a marketing team decide, on evidence, which channels to stop, keep and test?
 
 ## The solution
-MarketWise guides a team through five steps and gives every channel a **STOP / KEEP / TEST** verdict, then lets them move the fixed budget and see the projected results.
+MarketWise is a phone-first web app that walks a marketing team through six short steps and ends with a downloadable plan for next month.
 
-| Step | What the user does | Course theory built in |
+| Step | What the user does | Course theory built into the app |
 |---|---|---|
-| 1. Pass mark | Sets minimum ROI, maximum cost per conversion, an evidence rule and weighted criteria, then **locks** them with a timestamp *before* results are shown | A pass mark set in advance · decision criteria · confirmation bias |
-| 2. Evidence | Enters 3 months of spend, conversions and revenue per channel. Channels with too little data are tagged automatically | Decisions under **risk** (measurable) vs **uncertainty** (no data) |
-| 3. Bias check | Answers "Would we start this today?", "Why do we pay for it?" and "What's our instinct?" for each channel | Sunk cost · escalation of commitment |
-| 4. Verdicts | Gets STOP / KEEP / TEST with reasons, a weighted score, bias warnings and a capped test plan with a decision date | Planning → control (standard vs actual) |
-| 5. Simulator | Moves the fixed budget between channels and compares projected conversions, revenue and ROI. Assumptions are stated openly | Opportunity cost · stated assumptions |
-| 6. Your plan | Auto-generated plan for next month: goals, budget per channel with actions, week-by-week checklist, stop-loss rule, review date. Download as PDF | Planning → control |
-| Record | Audit log of every lock and unlock (unlocking after seeing results is flagged in red) plus a downloadable record | Control · accountability |
+| **1. Targets** | Sets the monthly budget, the pass mark (minimum return on spend, maximum cost per sale), the evidence rule and weighted criteria, then **locks** them. Results stay hidden until locked; unlocking later is logged in red. | **A pass mark set in advance** · **decision criteria** · confirmation bias |
+| **2. Numbers** | Enters 3 months of spend, sales and revenue per channel. Each channel is tagged automatically. | **Decisions under risk vs uncertainty**: enough data = measurable risk; too little = uncertainty → TEST |
+| **3. Gut check** | Answers 3 questions per channel *before* seeing the verdict: "Would we start it today?", "Why do we pay for it?", "What's our instinct?" | **Sunk cost** · **escalation of commitment** · confirmation bias |
+| **4. Results** | Gets **STOP / KEEP / TEST** for every channel, with reasons, a weighted score, bias warnings and a capped test plan with a decision date. | **Planning → control** (standard vs actual) |
+| **5. Budget** | Moves the fixed budget between channels (or taps *Recommended split*) and sees projected sales, revenue and return. Assumptions are stated. | **Opportunity cost** · stated assumptions |
+| **6. Plan** | Gets a ready plan for next month: goals, budget per channel with actions, a week-by-week checklist with a stop-loss rule and review date, bias warnings and rules. **Download as PDF.** Full decision record (audit trail) also available. | **Planning → control** |
+
+Every field and point has a small round **(i)** button that explains what it is and why it matters. The **(i)** next to each step title holds the course theory for that step.
 
 ## Decision rules
-- **TEST (uncertainty):** fewer months of data or fewer conversions than the evidence rule. Gets a capped budget (% of the total) and a decision date.
-- **KEEP:** the 3-month totals meet both the ROI and cost-per-conversion pass marks.
+- **TEST (uncertainty):** fewer months of data or fewer sales than the evidence rule → capped test budget and a decision date.
+- **KEEP:** the 3-month totals meet both pass marks (return and cost per sale).
 - **STOP:** fails the pass mark on totals **and** in at least 2 of 3 months (consistently underperforming).
 - **TEST (mixed evidence):** fails on totals but in only 1 month.
-- **Suggested split:** STOP → €0, TEST → capped test budget, the rest split between KEEP channels by current scale × weighted score.
+- **Recommended split:** STOP → €0, TEST → capped test budget, the rest shared between KEEP channels by size × weighted score. The total never changes.
+- **Bias flags:** red when the evidence says STOP but the gut says keep, or when the reason is "we did it last year" / "already invested a lot".
 
-## Demo data
-"Pupa & Co. cafés (Vilnius)" is a fictional café chain with a €5,000 monthly budget across Google Ads, Facebook, Instagram, Email and TikTok.
+## Demo
+On the title page tap **"or try the demo version"**: a fictional Vilnius café chain (Pupa & Co.) with a €5,000 monthly budget across Google Ads, Facebook, Instagram, Email and TikTok. Result: Facebook STOP (with sunk-cost warnings), Google Ads / Instagram / Email KEEP, TikTok TEST. The recommended split lifts projected return from 99% to 158% on the same budget.
 
 ## Tech
-A single `index.html` file (HTML, CSS, vanilla JavaScript), with no build step and no dependencies. State is saved in the browser's localStorage. Hosted on GitHub Pages.
+One `index.html` (HTML, CSS, vanilla JavaScript), no build step and no dependencies apart from the Public Sans font. Data is saved in the browser (localStorage). Hosted on GitHub Pages.
 
-## Run locally
-Open `index.html` in any browser.
+## Build log
+See [BUILD_LOG.md](BUILD_LOG.md).

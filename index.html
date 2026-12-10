@@ -588,7 +588,7 @@ table.pt td{border-bottom:1px solid var(--hair)}
   <div class="appbar-in">
     <button class="homebtn" data-go="0" title="Back to the title page" aria-label="Back to the title page"><img class="logo" src="logo.png" alt="MarketWise logo"><span><h1>MarketWise</h1><span class="sub" id="barSub"></span></span></button>
     <div class="sp"></div>
-    <button class="iconbtn" id="btnHome" title="Start over" aria-label="Start over">⟲</button>
+    
   </div>
   <nav class="progress" id="progress"></nav>
 </header>
@@ -978,7 +978,7 @@ function renderData(){
       <div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" value="${row[0]}" data-ci="${i}" data-mi="${mi}" data-vi="0"></div>
       <div class="inwrap"><input type="number" inputmode="numeric" min="0" value="${row[1]}" data-ci="${i}" data-mi="${mi}" data-vi="1"></div>
       <div class="inwrap"><span>€</span><input type="number" inputmode="numeric" min="0" value="${row[2]}" data-ci="${i}" data-mi="${mi}" data-vi="2"></div></div>`).join("")}
-    <p class="hint" style="margin:6px 0 0">Leave a month at €0 if the channel wasn't used.</p>
+    <p class="hint" style="margin:6px 0 0">${c.m.every(r=>!(+r[0]))?"<b style='color:var(--brand)'>Type this channel's spend, sales and revenue for the last 3 months.</b> ":""}Leave a month at €0 if the channel wasn't used. Rename or add channels with + Add.</p>
     <div class="pills" id="pills"></div>
     ${S.channels.length>1?`<div style="display:flex;justify-content:space-between;margin-top:14px">
       <button class="btn sm plain" data-ch="${(i-1+S.channels.length)%S.channels.length}">← Previous</button>
@@ -1195,7 +1195,7 @@ function lockTargets(){
 }
 function start(demo){
   const log=S?S.log:[]; S=clone(DEMO); S.log=log;
-  if(!demo){ S.company="My company"; S.channels.forEach(c=>{ c.m=[[0,0,0],[0,0,0],[0,0,0]]; c.q={today:"unsure",reason:"unsure",instinct:"keep"}; }); addLog("Started with own numbers."); }
+  if(!demo){ S.company="My company"; S.channels=["Google Ads","Instagram","Email"].map(n=>({name:n,m:[[0,0,0],[0,0,0],[0,0,0]],q:{today:"unsure",reason:"unsure",instinct:"keep"}})); addLog("Started with own numbers."); setTimeout(()=>toast("Set your targets first, then add 3 months of numbers per channel"),300); }
   else addLog("Started with demo data: "+S.company+".");
   go(1);
 }

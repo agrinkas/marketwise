@@ -30,6 +30,8 @@ Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
 | 10:59 | Input fields given a soft sky-blue tint so it's clear where to type | |
 | 11:06 | Removed the "Theory" buttons. Added small round (i) info buttons next to every field and point (idea from our teammate's version): each explains what it is and why it matters; the theory is in the (i) next to each step title | Explanations exactly where they're needed |
 | 11:07 | Added an "About us" button on the title page | |
+| 11:15 | Team decision: we present only this version. Updated README to match the final app; empty start now begins with 3 blank channels and a hint; removed the duplicate start-over button (the logo goes home) | |
+| 11:20 | Checked the live link: it loads with the latest version | |
 | __:__ | Tested the live link on laptop and phone | |
 | __:__ | *(add each change you make here, with the time)* | |
 | __:__ | Final check: live link works, README link updated, commit **"Final version"** | Before 12:40 |
