@@ -25,6 +25,7 @@ Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
 | 10:48 | Matched the visual style of our teammate's version (sky-blue header, burgundy brand colour, Public Sans font, flat cards) | One consistent team look |
 | 10:50 | Logo (top left) now opens the title page; removed the subtitle and made the app name bigger | |
 | 10:52 | Redesigned the title page: minimal and clean (logo, name, one-line promise, Stop · Keep · Test, one Start button) | First impression for users and the video |
+| 10:55 | Title page: "Start" now begins with your own numbers; demo moved to the link below | |
 | __:__ | Tested the live link on laptop and phone | |
 | __:__ | *(add each change you make here, with the time)* | |
 | __:__ | Final check: live link works, README link updated, commit **"Final version"** | Before 12:40 |
