@@ -23,7 +23,7 @@ MarketWise is a phone-first web app that walks a marketing team through six shor
 | **3. Gut check** | Answers 3 questions per channel *before* seeing the verdict: "Would we start it today?", "Why do we pay for it?", "What's our instinct?" | **Sunk cost** · **escalation of commitment** · confirmation bias |
 | **4. Results** | Gets **STOP / KEEP / TEST** for every channel, with reasons, a weighted score, bias warnings and a capped test plan with a decision date. | **Planning → control** (standard vs actual) |
 | **5. Budget** | Moves the fixed budget between channels (or taps *Recommended split*) and sees projected sales, revenue and return. Assumptions are stated. | **Opportunity cost** · stated assumptions |
-| **6. Plan** | Gets a ready plan for next month: goals, budget per channel with actions, a week-by-week checklist with a stop-loss rule and review date, bias warnings and rules. **Download as PDF.** Full decision record (audit trail) also available. | **Planning → control** |
+| **6. Plan** | Gets a ready plan for next month in 5 tabs: **Do first** (priority actions, biased decisions first), **Overview** (goals, risk figures: at risk in tests, funded without data, biggest channel share; budget per channel with actions), **Weeks** (dated checklist with stop-loss rule and test halfway check), **Watch** (risks and bias warnings) and **Review** (compare actual vs plan, lock next targets first). **Download as PDF.** Full decision record (audit trail) also available. | **Planning → control** |
 
 Every field and point has a small round **(i)** button that explains what it is and why it matters. The **(i)** next to each step title holds the course theory for that step.
 

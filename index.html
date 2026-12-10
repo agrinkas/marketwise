@@ -581,6 +581,29 @@ table.pt td{border-bottom:1px solid var(--hair)}
 .about-rows div{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--hair);border-radius:10px;font-size:14.5px}
 .about-rows .badge{justify-content:center}
 .about-tag{font-weight:600;color:var(--brand)!important;font-size:15px;letter-spacing:-.01em;margin:0 0 18px!important;line-height:1.5}
+/* advice list */
+.lede{font-size:14px;color:var(--muted);margin:0 0 8px}
+.advlist{list-style:none;margin:0;padding:0;counter-reset:a}
+.adv{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.adv:last-child{border-bottom:none}
+.adv b{display:block;font-weight:600;letter-spacing:-.01em}
+.adv .why{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.45}
+.atag{display:inline-flex;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 6px;border-radius:999px;border:1px solid currentColor;margin-top:1px}
+.atag.bias{color:#fff;background:var(--stop);border-color:var(--stop)}
+.atag.STOP{color:var(--stop);background:var(--stop-soft)}
+.atag.KEEP{color:var(--keep);background:var(--keep-soft)}
+.atag.TEST{color:var(--test);background:var(--test-soft)}
+.atag.risk{color:var(--brand);background:var(--sky-tint)}
+.atag.ctl{color:var(--ink);background:#f6f5f0}
+.riskgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.rk{border:1px dashed var(--rule-strong);border-radius:8px;padding:6px 10px}
+.rk .v{font-weight:700;font-size:16px;letter-spacing:-.02em}
+.rk .l{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft-ink)}
+.rk.warn{border-color:var(--stop);background:var(--stop-soft)}
+@media (max-width:640px){.adv{grid-template-columns:54px 1fr;gap:8px;padding:7px 0;font-size:13.5px}.adv .why{font-size:12.5px}.rk{padding:5px 8px}.rk .v{font-size:14px}.rk .l{font-size:9.5px}}
+@media print{.adv,.rk{break-inside:avoid}.atag{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:640px){.ptab{padding:6px 10px;font-size:12.5px;flex:none}.ptabs{gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}.signoff,.plan .fnote{display:none}}
+@media print{.signoff{display:grid!important}.plan .fnote{display:block!important}}
 </style>
 </head>
 <body>
@@ -740,6 +763,7 @@ function normWeights(){
   if(sum<=0) return {roi:1/3,cpa:1/3,trend:1/3};
   return {roi:w.roi/sum,cpa:w.cpa/sum,trend:w.trend/sum};
 }
+function testStart(){ const d=new Date(); return new Date(d.getFullYear(),d.getMonth()+1,1); }
 function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
 
 /* ---------- core analysis ---------- */
@@ -899,7 +923,13 @@ const INFO = {
   pbudget:["Budget by channel","Last month's spend next to next month's budget, with the decision and the action for each channel."],
   weeks:["Week by week","A simple checklist: set up, scale carefully, check mid-month, then review. Fixed checkpoints are the 'control' part of planning."],
   rules:["Rules for the month","Simple rules that protect the decision: targets stay locked, no 'we did it last year' reasoning, and past spend doesn't count."],
-  watch:["Watch out for","The bias warnings from your gut check. Bring them up in the review meeting."]
+  watch:["Bias warnings","The bias warnings from your gut check. Bring them up in the review meeting."],
+  dofirst:["Do first","The most important actions, in order. Decisions that may be biased come first, because they are the most likely to be wrong. Every item is built from your own numbers."],
+  atrisk:["At risk in tests","The most the tests can lose if they bring nothing. The upside is unknown: that is a decision under uncertainty, so the loss is capped in advance."],
+  unmeasured:["Funded without data","How many channels that get money have no reliable data yet. These decisions rest on estimates, so they need tracking."],
+  concentration:["Biggest channel","The share of the budget in the single biggest channel. At 40% or more the whole plan depends on that one channel."],
+  watchm:["Watch during the month","Risks to keep an eye on while the plan runs, with a fixed checkpoint for tests."],
+  review:["Before the next review","Closing the loop: compare actual results with this plan, lock next month's targets before looking at its results, and judge tests on the same pass mark. That is planning → control."]
 };
 function setupTheory(){
   $$(".screen").forEach(sc=>{
@@ -1027,7 +1057,7 @@ function renderVerdicts(){
   const A=analyseAll(), cnt={STOP:0,KEEP:0,TEST:0}; A.forEach(a=>cnt[a.verdict]++);
   const freed=A.filter(a=>a.verdict==="STOP").reduce((x,a)=>x+a.lastSpend,0);
   const warn=S.channels.reduce((x,c,i)=>x+biasFlags(c,A[i]).filter(f=>f[0]==="red").length,0);
-  const decDate=addDays(new Date(),7*(+S.testWeeks||6)).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  const decDate=addDays(testStart(),7*(+S.testWeeks||6)).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
   const cap=(+S.budget||0)*(+S.testCap||0)/100;
   $("#verdicts").innerHTML = `
     <div class="sumrow"><div class="sum STOP"><div class="n">${cnt.STOP}</div><span>STOP</span></div><div class="sum KEEP"><div class="n">${cnt.KEEP}</div><span>KEEP</span></div><div class="sum TEST"><div class="n">${cnt.TEST}</div><span>TEST</span></div></div>
@@ -1040,7 +1070,7 @@ function renderVerdicts(){
 function verdictDetail(i){
   const a=analyse(S.channels[i]);
   const flags=biasFlags(S.channels[i],a).filter(f=>f[0]!=="green");
-  const decDate=addDays(new Date(),7*(+S.testWeeks||6)).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  const decDate=addDays(testStart(),7*(+S.testWeeks||6)).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
   const cap=(+S.budget||0)*(+S.testCap||0)/100;
   return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><h3 style="flex:1;margin:0">${esc(a.name)}</h3><span class="badge ${a.verdict}">${a.verdict}</span></div>
     ${a.evidence==="risk"?`<div class="scorebar"><i style="width:${a.score}%"></i></div><div class="hint" style="margin:0 0 6px;font-size:12.5px"><span data-info="score">Score ${a.score}/100</span> (50 = exactly on target)</div>`:""}
@@ -1087,7 +1117,7 @@ function updateSimOutputs(){
 
 /* step 6: next month plan */
 function renderPlan(){
-  if(!S.ptab) S.ptab="o";
+  if(!S.ptab||S.ptab==="a") S.ptab="f";
   if(!S.locked){ $("#plan").innerHTML=gate(); return; }
   const A=analyseAll(), cur=currentSplit();
   const split=(S.sim&&S.sim.length===S.channels.length)?S.sim:suggestedSplit(A);
@@ -1099,7 +1129,7 @@ function renderPlan(){
   const W=[[1,7],[8,14],[15,21],[22,mEnd.getDate()]];
   const sum=(k)=>P.reduce((x,p)=>x+p[k],0);
   const tot=split.reduce((x,y)=>x+(+y||0),0), conv=sum("conv"), rev=sum("rev"), roi=tot>0?(rev-tot)/tot*100:null;
-  const decDate=addDays(now,7*(+S.testWeeks||6));
+  const decDate=addDays(m0,7*(+S.testWeeks||6));
   const names=v=>A.filter(a=>a.verdict===v).map(a=>a.name);
   const stops=names("STOP"), tests=A.map((a,i)=>({a,i})).filter(x=>x.a.verdict==="TEST");
   const ups=A.map((a,i)=>({a,i,d:(split[i]||0)-cur[i]})).filter(x=>x.a.verdict==="KEEP"&&x.d>0);
@@ -1114,12 +1144,50 @@ function renderPlan(){
     return "Keep as is and monitor weekly.";
   }
   const reds=[]; S.channels.forEach((c,i)=>biasFlags(c,A[i]).filter(f=>f[0]==="red").forEach(f=>reds.push(`${c.name}: ${f[1].replace(/^⚠️\s*/,"")}`)));
+  /* ---- advice: built only from this decision's own numbers ---- */
+  const lastRev=S.channels.reduce((x,c)=>x+(+c.m[2][2]||0),0);
+  const testRisk=tests.reduce((x,t)=>x+(split[t.i]||0),0);
+  const active=A.map((a,i)=>({a,i})).filter(x=>(split[x.i]||0)>0);
+  const unmeasured=active.filter(x=>x.a.evidence==="uncertainty");
+  const topI=split.reduce((b,v,i)=>(v||0)>(split[b]||0)?i:b,0), topShare=tot>0?Math.round((split[topI]||0)/tot*100):0;
+  const keepsSorted=A.map((a,i)=>({a,i})).filter(x=>x.a.verdict==="KEEP").sort((x,y)=>y.a.score-x.a.score);
+  const best=keepsSorted[0];
+  const halfDate=addDays(m0,Math.round(7*(+S.testWeeks||6)/2));
+  const unlockedAfter=S.log.some(l=>l.type==="warn");
+  const item=(tag,cls,title,why)=>`<li class="adv"><span class="atag ${cls}">${tag}</span><div><b>${title}</b>${why?`<span class="why">${why}</span>`:""}</div></li>`;
+  const doFirst=[];
+  if(unlockedAfter) doFirst.push(item("Bias","bias","Restore the original targets, or write down why they changed.","The targets were unlocked after the results were visible. That is moving the goalposts."));
+  A.forEach((a,i)=>{
+    const q=S.channels[i].q||{}, b=split[i]||0;
+    if(a.verdict==="STOP" && b>0) doFirst.push(item("Bias","bias",`Reconsider keeping ${esc(a.name)}.`,`It is still planned at ${eur(b)} although it failed the pass mark (score ${a.score}/100, 50 = target). Stopping it frees ${eur(b)} a month.`));
+    else if(a.verdict==="STOP" && (q.instinct==="keep"||q.instinct==="increase")) doFirst.push(item("Bias","bias",`Don't let ${esc(a.name)} back in.`,`The team's gut said "${INSTINCTS[q.instinct].toLowerCase()}"${q.reason&&q.reason!=="results"&&q.reason!=="unsure"?` because "${REASONS[q.reason].toLowerCase()}"`:""}. That is sunk-cost thinking: it scored ${a.score}/100 against a target of 50.`));
+  });
+  const stopNow=A.map((a,i)=>({a,i})).filter(x=>x.a.verdict==="STOP"&&!(split[x.i]>0));
+  if(stopNow.length) doFirst.push(item("Stop","STOP",`Stop ${list(stopNow.map(x=>esc(x.a.name)))} before ${dd(m0)}.`,`Cancel bookings and tell the partners now, and check no contract renews automatically. This frees ${eur(stopNow.reduce((x,s)=>x+cur[s.i],0))} a month.`));
+  tests.forEach(t=>{
+    const b=split[t.i]||0;
+    if(t.a.evidence==="uncertainty") doFirst.push(item("Test","TEST",`Set up tracking for ${esc(t.a.name)} before spending anything.`,`Give it its own discount code or tagged links so every sale is counted. Its cap is ${eur(b)}: if all of it is lost, the plan still works.`));
+    else doFirst.push(item("Test","TEST",`Change only one thing in ${esc(t.a.name)} for the retest.`,`Mixed results. Change the audience, the offer or the creative, not all three, so you know what made the difference. Cap ${eur(b)}.`));
+  });
+  const raised=ups.filter(x=>cur[x.i]>0&&(x.d/cur[x.i])>=0.3);
+  if(raised.length) doFirst.push(item("Keep","KEEP",`Raise ${list(raised.map(x=>`${esc(x.a.name)} (+${Math.round(x.d/cur[x.i]*100)}%)`))} in steps.`,`Returns usually fall as spend grows. Add the money in two steps and stop adding once a sale costs more than €${S.maxCPA}.`));
+  A.forEach((a,i)=>{ if(a.verdict==="KEEP"&&a.trend!==null&&a.trend<-0.1) doFirst.push(item("Keep","KEEP",`Watch ${esc(a.name)} closely.`,`It passes, but its cost per sale got ${Math.round(-a.trend*100)}% worse over 3 months.`)); });
+  const watch=[];
+  if(topShare>=40) watch.push(item("Risk","risk",`${esc(A[topI].name)} takes ${topShare}% of the budget.`,"If it slows down, most of the plan slows with it. Check its cost per sale every week."));
+  if(tests.length) watch.push(item("Test","TEST",`Halfway check on ${dd(halfDate)}.`,`A test that has used half its budget without new sales stops early${best?`, and the rest goes to ${esc(best.a.name)}`:""}.`));
+  if(lastRev>0 && rev<lastRev*0.9) watch.push(item("Risk","risk","Expected revenue is lower than last month.",`The plan expects ≈${eur(rev)} against ${eur(lastRev)} last month. Review the budget or the targets before the month starts.`));
+  const nextRev=[
+    item("Check","ctl",`Compare actual results with this plan on ${dd(mEnd)}.`,`This plan expects ≈${Math.round(conv)} sales and ≈${eur(rev)} revenue. Write down where it differed and why.`),
+    item("Check","ctl","Lock next month's targets before looking at its results.", unlockedAfter?"This time the targets were changed after the results were seen. Next time, agree on them first.":"Reuse these targets unless the strategy has changed."),
+    tests.length?item("Check","ctl",`On ${dd(decDate)}, judge the test${tests.length>1?"s":""} on the same pass mark.`,"After the test there are real numbers, so the channel gets a proper KEEP or STOP."):null,
+    item("Check","ctl","Keep this PDF with the budget.","At the next review, the plan is the standard you compare against.")
+  ].filter(Boolean);
   const weeks=[
     ["Set up", [
       stops.filter(n=>!(split[A.findIndex(a=>a.name===n)]>0)).length?`Pause ${list(stops.filter(n=>!(split[A.findIndex(a=>a.name===n)]>0)))} and tell the agency or rep. Money already spent there is sunk.`:null,
       ups.length?`Raise ${list(ups.map(x=>x.a.name))} by half of the planned increase.`:null,
       downs.length?`Lower ${list(downs.map(x=>x.a.name))} to the new budget.`:null,
-      tests.length?`Launch the test${tests.length>1?"s":""} for ${list(tests.map(x=>x.a.name))} with a hard spending cap.`:null,
+      tests.length?`Launch the test${tests.length>1?"s":""} for ${list(tests.map(x=>x.a.name))} with a hard spending cap and its own discount code or tagged links.`:null,
       "Check tracking: every channel must report spend, sales and revenue.",
       "Share this plan with the team. The targets stay locked all month."]],
     ["Scale", [
@@ -1129,6 +1197,7 @@ function renderPlan(){
     ["Mid-month control", [
       `Compare each channel with the pass mark: return ≥ ${S.minROI}%, cost/sale ≤ €${S.maxCPA}.`,
       `Stop-loss rule: if a channel's cost/sale is above €${S.maxCPA} two weeks in a row, cut its budget by half.`,
+      tests.length?`Test halfway check (${dd(halfDate)}): half the budget used and no sales → stop early${best?` and move the rest to ${best.a.name}`:""}.`:null,
       "Unused money stays in reserve. Don't spend it just because it's there."]],
     ["Review", [
       `Review meeting on ${dd(mEnd)}: actual vs target for every channel.`,
@@ -1138,7 +1207,12 @@ function renderPlan(){
   $("#plan").innerHTML = `<div class="plan">
     <div class="plan-head"><div><h2>Marketing plan · ${monthName}</h2><div class="co">${esc(S.company)}</div></div>
       <div style="text-align:right;font-size:13px;color:var(--muted)">Made with MarketWise<br>${dd(now)} ${now.getFullYear()}</div></div>
-    <div class="ptabs">${[["o","Overview",""],["a","Actions","mob"],["w","Weeks",""],["r","Rules",""]].map(([k,l,c])=>`<button class="ptab ${c} ${S.ptab===k?"on":""}" data-pt="${k}">${l}</button>`).join("")}</div>
+    <div class="ptabs">${[["f","Do first",""],["o","Overview",""],["w","Weeks",""],["x","Watch",""],["r","Review",""]].map(([k,l,c])=>`<button class="ptab ${c} ${S.ptab===k?"on":""}" data-pt="${k}">${l}</button>`).join("")}</div>
+    <div class="ppane ${S.ptab==="f"?"on":""}" data-pp="f">
+    <h4><span data-info="dofirst">⚡ Do first, in this order</span></h4>
+    <p class="lede">${doFirst.length} action${doFirst.length===1?"":"s"} before ${monthName} starts${doFirst.filter(x=>x.includes('atag bias')).length?`, starting with ${doFirst.filter(x=>x.includes('atag bias')).length} decision${doFirst.filter(x=>x.includes('atag bias')).length>1?"s":""} that may be biased`:""}.</p>
+    <ol class="advlist">${doFirst.join("")||'<li class="adv"><div>Nothing urgent. Follow the weekly plan.</div></li>'}</ol>
+    </div>
     <div class="ppane ${S.ptab==="o"?"on":""}" data-pp="o">
     <h4><span data-info="goals">🎯 Goals for the month</span></h4>
     <div class="goalgrid">
@@ -1147,27 +1221,32 @@ function renderPlan(){
       <div class="goal"><div class="l">Expected revenue*</div><div class="v">≈ ${eur(rev)}</div></div>
       <div class="goal"><div class="l">Expected return*</div><div class="v">${pct(roi)}</div></div>
     </div>
+    <div class="riskgrid">
+      <div class="rk"><div class="v">${eur(testRisk)}</div><div class="l"><span data-info="atrisk">At risk in tests</span></div></div>
+      <div class="rk"><div class="v">${unmeasured.length} of ${active.length}</div><div class="l"><span data-info="unmeasured">Funded without data</span></div></div>
+      <div class="rk ${topShare>=40?"warn":""}"><div class="v">${topShare}%</div><div class="l"><span data-info="concentration">Biggest channel</span></div></div>
+    </div>
     <p class="pmline" style="font-size:13.5px;margin:10px 0 0">Every channel must hit the pass mark: <b>return ≥ ${S.minROI}%</b> and <b>cost per sale ≤ €${S.maxCPA}</b>.</p>
     <h4><span data-info="pbudget">💶 Budget by channel</span></h4>
     <table class="pt"><tr><th>Channel</th><th>Decision</th><th class="hm" style="text-align:right">Now</th><th style="text-align:right">${m0.toLocaleDateString("en-GB",{month:"short"})}</th><th class="hm">What to do</th></tr>
       ${A.map((a,i)=>`<tr><td><b>${esc(a.name)}</b></td><td><span class="badge sm ${a.verdict}">${a.verdict}</span></td><td class="n hm">${eur(cur[i])}</td><td class="n"><b>${eur(split[i]||0)}</b></td><td class="hm">${action(a,i)}</td></tr>`).join("")}
       <tr class="tot"><td>Total</td><td></td><td class="n hm">${eur(cur.reduce((x,y)=>x+y,0))}</td><td class="n">${eur(tot)}</td><td class="hm">${B-tot>0?eur(B-tot)+" kept in reserve":""}</td></tr></table>
-    </div><div class="ppane mobonly-pane ${S.ptab==="a"?"on":""}" data-pp="a">
-    <h4>✅ What to do</h4>
-    ${A.map((a,i)=>`<div class="mact"><span class="badge sm ${a.verdict}">${a.verdict}</span> <b>${esc(a.name)}:</b> ${action(a,i)}</div>`).join("")}
     </div><div class="ppane ${S.ptab==="w"?"on":""}" data-pp="w">
     <h4><span data-info="weeks">📅 Week by week</span></h4>
     <div class="wsel">${weeks.map((w,k)=>`<button class="${(S.wk||0)===k?"on":""}" data-wk="${k}">Week ${k+1}</button>`).join("")}</div>
     ${weeks.map(([t,items],k)=>`<div class="week ${(S.wk||0)===k?"on":""}" data-wkp="${k}"><div class="wk">Week ${k+1}<small>${dd(day(W[k][0]))} – ${dd(day(W[k][1]))} · ${t}</small></div><ul class="chk">${items.filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
+    </div><div class="ppane ${S.ptab==="x"?"on":""}" data-pp="x">
+    <h4><span data-info="watchm">👀 Watch during the month</span></h4><ol class="advlist">${watch.join("")||'<li class="adv"><div>No special risks this month.</div></li>'}</ol>
+    ${reds.length?`<h4><span data-info="watch">⚠️ Bias warnings</span></h4><ul class="rules">${reds.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
     </div><div class="ppane ${S.ptab==="r"?"on":""}" data-pp="r">
-    ${reds.length?`<h4><span data-info="watch">⚠️ Watch out for</span></h4><ul class="rules">${reds.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
+    <h4><span data-info="review">🔁 Before the next review</span></h4><ol class="advlist">${nextRev.join("")}</ol>
     <h4><span data-info="rules">📏 Rules for the month</span></h4>
     <ul class="rules">
       <li>The targets stay locked. Changing them mid-month means moving the goalposts.</li>
       <li>Decide on evidence, not habit: "we did it last year" is not a reason.</li>
       <li>Past spend is a sunk cost. Only future return counts.</li>
     </ul>
-    <p style="font-size:12px;color:var(--muted);margin-top:14px">* Estimates assume each channel's cost per sale stays the same. Channels with no data use the target cost (€${S.maxCPA}).</p>
+    <p class="fnote" style="font-size:12px;color:var(--muted);margin-top:14px">* Estimates assume each channel's cost per sale stays the same. Channels with no data use the target cost (€${S.maxCPA}).</p>
     <div class="signoff"><div>Marketing manager · signature</div><div>Approved by · date</div></div>
   </div></div>`;
 }

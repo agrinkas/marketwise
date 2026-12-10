@@ -32,6 +32,8 @@ Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
 | 11:07 | Added an "About us" button on the title page | |
 | 11:15 | Team decision: we present only this version. Updated README to match the final app; empty start now begins with 3 blank channels and a hint; removed the duplicate start-over button (the logo goes home) | |
 | 11:20 | Checked the live link: it loads with the latest version | |
+| 11:22 | Compared our Plan with the Advice tab of our teammate's (dropped) version and merged the best of both | Strongest possible plan |
+| 11:35 | Plan now has: **Do first** list in priority order (biased decisions first), risk figures (at risk in tests, funded without data, biggest channel share), practical test advice (tracking codes, change one thing, halfway early-stop), **Watch** tab (concentration, expected revenue drop) and **Review** tab closing the planning → control loop. Tests now start on the 1st of next month | |
 | __:__ | Tested the live link on laptop and phone | |
 | __:__ | *(add each change you make here, with the time)* | |
 | __:__ | Final check: live link works, README link updated, commit **"Final version"** | Before 12:40 |
