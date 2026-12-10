@@ -1,0 +1,27 @@
+# Build log: MarketWise (Topic 10 Hackathon, M3)
+
+Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
+
+| Time | What we did | Decision / why |
+|---|---|---|
+| 09:05 | Read the brief and the 5 challenges, checked scoring (5 × 20) and deadline rules | Need a working app, a public repo, a build log and a last commit "Final version" by 12:40 |
+| 09:06 | Chose **M3 "Where should the money go?"** and brainstormed 10 app ideas with an AI assistant (Claude) | M3's theory (pass mark, criteria, risk/uncertainty, sunk cost) turns most directly into app features |
+| 09:11 | Wrote our own concept: MarketWise with dashboard, channel analysis, STOP/KEEP/TEST verdicts, budget simulator, management insights | |
+| 09:13 | Reviewed the concept against the scoring. Feedback: theory was only an "explanation box" | Added: pass mark **locked before** results, sunk cost check, evidence rule for TEST (risk vs uncertainty), stated simulator assumptions, demo company |
+| 09:15 | Started the build: single `index.html` (HTML/CSS/JS, no dependencies) so it deploys instantly on GitHub Pages | Keeping it simple lowers the risk for "it works" |
+| 09:20 | First working version: 5-step flow, verdict logic, simulator, audit log. Tested in a browser with no console errors | |
+| 09:21 | Fixed a style clash in the KPI cards and labelled assumed projections correctly | |
+| __:__ | Created public GitHub repo, uploaded files, turned on GitHub Pages | |
+| __:__ | Tested the live link on laptop and phone | |
+| __:__ | *(add each change you make here, with the time)* | |
+| __:__ | Final check: live link works, README link updated, commit **"Final version"** | Before 12:40 |
+
+## Theory → feature map
+- **A pass mark set in advance** → Step 1 lock with timestamp; verdicts hidden until locked; unlocking is logged in red
+- **Decision criteria** → weighted sliders (ROI, cost per conversion, trend) drive the score and the budget split
+- **Decisions under risk vs uncertainty** → evidence rule auto-tags channels; uncertain ones get a capped TEST, not a guess
+- **Sunk cost and escalation of commitment** → Step 3 questions and red flags when instinct contradicts evidence
+- **Confirmation bias** → instinct recorded before seeing verdicts; warning when scaling a channel with no data
+
+## Use of AI
+We used Claude (an AI assistant) to brainstorm ideas, critique our concept against the brief, and write the first version of the code. The team chose the challenge, wrote the concept, decided the rules and tested the app.
