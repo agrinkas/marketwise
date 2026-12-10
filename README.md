@@ -19,6 +19,7 @@ MarketWise guides a team through five steps and gives every channel a **STOP / K
 | 3. Bias check | Answers "Would we start this today?", "Why do we pay for it?" and "What's our instinct?" for each channel | Sunk cost · escalation of commitment |
 | 4. Verdicts | Gets STOP / KEEP / TEST with reasons, a weighted score, bias warnings and a capped test plan with a decision date | Planning → control (standard vs actual) |
 | 5. Simulator | Moves the fixed budget between channels and compares projected conversions, revenue and ROI. Assumptions are stated openly | Opportunity cost · stated assumptions |
+| 6. Your plan | Auto-generated plan for next month: goals, budget per channel with actions, week-by-week checklist, stop-loss rule, review date. Download as PDF | Planning → control |
 | Record | Audit log of every lock and unlock (unlocking after seeing results is flagged in red) plus a downloadable record | Control · accountability |
 
 ## Decision rules

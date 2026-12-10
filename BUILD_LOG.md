@@ -16,6 +16,8 @@ Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
 | 09:29 | Turned on GitHub Pages (main / root). Live link: https://agrinkas.github.io/marketwise/ | |
 | 09:32 | Asked for an app-like, very simple and user-friendly design | Usability matters for "it works" and the video |
 | 09:45 | Redesign: welcome screen, one task per screen, progress bar, big bottom button, tap buttons instead of dropdowns, advanced settings hidden, theory in tap-to-open boxes, mobile layout | Same decision logic, easier to use |
+| 09:52 | Asked for a clear next-month plan in the last tab that can be downloaded | Turns the decision into action (planning → control) |
+| 09:58 | Added "Your plan" tab: monthly goals, budget per channel with actions, week-by-week checklist, stop-loss rule, review date, bias warnings, sign-off. Download as PDF | |
 | __:__ | Tested the live link on laptop and phone | |
 | __:__ | *(add each change you make here, with the time)* | |
 | __:__ | Final check: live link works, README link updated, commit **"Final version"** | Before 12:40 |
