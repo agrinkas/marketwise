@@ -41,7 +41,8 @@ Team: TEAM PI · Date: 10 December 2026 · Class time 08:40–12:40
 | 11:45 | Added **saved periods**: "Save" stores the analysed period in the browser; "History" (also on the title page) lists every period with its STOP/KEEP/TEST counts, expected return and budget per channel; open it again, delete it, or **start the next period from it** (same targets, stopped channels removed, oldest month dropped) | Lets a team track decisions over time: planning → control across periods |
 | 11:55 | Tested on phone: save, history, reopen, next period and delete all work | |
 | 12:00 | Months are now free to choose: each of the 3 data rows has a month picker (any month and year, shared by all channels). Plan and record show which months were analysed; "start next period" moves the months forward. Renamed the advanced setting to "Min. months of data" to make clear it is a count, not a choice of months | User feedback: fixed months felt limiting |
-| 12:05 | Final test on phone and laptop. Commit **"Final version"** | Before 12:40 |
+| 11:44 | Feedback: History only kept one period (a new save overwrote the old one). Fixed: every save is a new entry, newest first, showing the data months and the plan month. The plan month now follows the months you analysed (data Sep–Nov → plan for December) | |
+| 11:50 | Final test on phone and laptop. Commit **"Final version"** | Before 12:40 |
 
 ## Theory → feature map
 - **A pass mark set in advance** → Step 1 lock with timestamp; verdicts hidden until locked; unlocking is logged in red
