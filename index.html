@@ -424,13 +424,17 @@ table.pt th{border-bottom:1px solid var(--ink)}
 @media (min-width:700px){.sheet{border-radius:8px;border:1px solid #000;border-top:3px solid var(--brand)}}
 .log li{border-radius:4px}
 .gate .ic{filter:none}
+.homebtn{display:flex;align-items:center;gap:12px;text-align:left;padding:0}
+.homebtn h1{font-size:24px;line-height:1.1}
+.homebtn .sub{display:block}
+.homebtn .logo{width:44px;height:44px}
+@media (max-width:640px){.homebtn h1{font-size:21px}.homebtn .logo{width:38px;height:38px}}
 </style>
 </head>
 <body>
 <header class="appbar">
   <div class="appbar-in">
-    <img class="logo" src="logo.png" alt="MarketWise logo">
-    <div><h1>MarketWise</h1><div class="sub" id="barSub">Smart marketing budget planner</div></div>
+    <button class="homebtn" data-go="0" title="Back to the title page" aria-label="Back to the title page"><img class="logo" src="logo.png" alt="MarketWise logo"><span><h1>MarketWise</h1><span class="sub" id="barSub"></span></span></button>
     <div class="sp"></div>
     <button class="iconbtn" id="btnHome" title="Start over" aria-label="Start over">⟲</button>
   </div>
@@ -708,7 +712,7 @@ function renderNav(){
   $("#progress").style.display = st===0 ? "none" : "flex";
   $("#progress").innerHTML = STEPS.map(([n,l])=>`<button data-go="${n}" class="${n<st?"done":n===st?"cur":""}"><div class="bar"><i></i></div><span class="lbl">${(n>=4&&n<=5&&!S.locked)?"🔒 ":""}${l}</span></button>`).join("");
   $$(".screen").forEach(x=>x.classList.toggle("on", +x.dataset.s===st));
-  $("#barSub").textContent = st===0 ? "Smart marketing budget planner" : `Step ${st} of 6 · ${STEPS[st-1][1]}`;
+  const bs=$("#barSub"); bs.textContent = st===0 ? "" : `Step ${st} of 6 · ${STEPS[st-1][1]}`; bs.style.display = st===0 ? "none" : "block";
   const bb=$("#bottombar"); bb.classList.toggle("hide", st===0);
   const nx=$("#btnNext");
   if(st===1) nx.textContent = S.locked ? "Continue →" : "🔒 Lock targets & continue";
